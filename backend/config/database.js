@@ -22,7 +22,7 @@ const config = mysql.createConnection({
 
 config.connect(function (err) {
     if (err) throw err;
-    console.log(`Connected to DB: ${process.env.DB_HOST}, port ${process.env.HOST_PORT}`);
+    console.log(`Connected to DB: ${process.env.DB_HOST}, port ${process.env.DB_PORT}`);
 });
 
 // async function checkConnection() {
