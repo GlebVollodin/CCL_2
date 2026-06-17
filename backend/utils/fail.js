@@ -30,6 +30,13 @@ class InvalidPermision extends AppError {
     }
 }
 
+class NotFound extends AppError {
+    constructor(message="not found") {
+        super(404, message);
+        this.isOperational = true;
+    }
+}
+
 const fail = (statusCode, message) => {
     return new AppError(statusCode, message);
 };
@@ -39,5 +46,6 @@ export {
     AppError,
     ValidationError,
     InvalidCredentials,
-    InvalidPermision
+    InvalidPermision,
+    NotFound
 };

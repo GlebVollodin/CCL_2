@@ -38,8 +38,9 @@
 - In some cases, excessive normalization of tables can actually hinder and complicate the reading of the database and subsequent interaction with it.
 
 📌 **Notes for tomorrow:**
-- 1) Make backup of main branch und separete for next feature separete branch
-- 2) Need to complete and define predicted erros from DB, validation like: (request should take positive integer).
+TODOs:
+2) Make backup of main branch und separete for next feature separete branch
+2) Need to complete and define predicted erros from DB, validation like: (request should take positive integer).
 - authController (login, register)
 ---
 
@@ -55,9 +56,10 @@
 - In some cases, excessive normalization of tables can actually hinder and complicate the reading of the database and subsequent interaction with it.
 
 📌 **Notes for tomorrow:**
-- 1) Make backup of main branch und separete for next feature separete branch
-- 2) Need to complete and define predicted erros from DB, validation like: (request should take positive integer).
-- authController (login, register)
+
+TODOs:
+1) Alter new names of properties for methods, coffee tables
+   type => brewing_type, name => method_name, name => beans_name
 ---
 
 > 🗓️ Add or remove day entries as needed to match the actual number of working days in your CCL.
