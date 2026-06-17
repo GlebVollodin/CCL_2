@@ -8,7 +8,6 @@ const findUserByEmail = ({ email }) => new Promise((resolve, reject) => {
         if (err) {
             reject(err);
         } else {
-            console.log(data);
             resolve(data.length ? data[0] : null);
         }
     })

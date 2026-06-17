@@ -3,9 +3,9 @@ import express from 'express';
 import {AppError} from './utils/fail.js';
 
 // routers
-import { router as indexRouter } from './routes/index.js';
-// import {auth} from './routes/auth.js';
-import {user} from './routes/user.js';
+import { indexRouter } from './routes/index.js';
+import { userRouter } from './routes/user.js';
+import { authRouter } from "./routes/auth.js";
 // import {methods} from './routes/methods.js'
 
 // db
@@ -17,10 +17,10 @@ const port = process.env.OWN_PORT;
 
 
 app.use(express.json());
-app.use('/api/', indexRouter);
-app.use('/api/users', user);
-app.use('/api/auth', indexRouter);
-app.use('/api/methods', indexRouter);
+app.use('/api', indexRouter);
+app.use('/api/auth', authRouter);
+app.use('/api/users', userRouter);
+// app.use('/api/methods', methodRouter);
 
 // Catch-all 404 handler for unknown routes
 app.use ((req, res, next) => {

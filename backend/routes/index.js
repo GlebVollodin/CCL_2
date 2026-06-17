@@ -1,9 +1,9 @@
 import express from 'express'
 
-const router = express.Router();
+const indexRouter = express.Router();
 
-router.get('/', (req, res) => {
+indexRouter.get('/', (req, res) => {
     res.send("Welcome to the home page!");
 })
 
-export { router };
+export { indexRouter };

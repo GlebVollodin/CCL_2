@@ -38,7 +38,25 @@
 - In some cases, excessive normalization of tables can actually hinder and complicate the reading of the database and subsequent interaction with it.
 
 📌 **Notes for tomorrow:**
-- Need to complete and define predicted erros from DB, validation like: (request should take positive integer).
+- 1) Make backup of main branch und separete for next feature separete branch
+- 2) Need to complete and define predicted erros from DB, validation like: (request should take positive integer).
+- authController (login, register)
+---
+
+## Day Nr. 3 – [17.06.2026]
+✅ **What I worked on today:**
+- [X] Saved my last work by backup main branch "backup/nain-timestamp"
+- [x] Create authController(login, register).
+- [X] Add new Error clasees ValidationError (which return 400), InvalidCredentials(401), InvalidPermision(403 forbidden)
+- [X] create auth middleware auth
+- [X] Update RBAC (admin) in middleware
+
+💡 **Biggest learning:**
+- In some cases, excessive normalization of tables can actually hinder and complicate the reading of the database and subsequent interaction with it.
+
+📌 **Notes for tomorrow:**
+- 1) Make backup of main branch und separete for next feature separete branch
+- 2) Need to complete and define predicted erros from DB, validation like: (request should take positive integer).
 - authController (login, register)
 ---
 

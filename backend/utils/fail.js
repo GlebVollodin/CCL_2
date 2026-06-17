@@ -9,8 +9,35 @@ class AppError extends Error {
     }
 }
 
+class ValidationError extends AppError {
+    constructor(message="validation error") {
+        super(400, message);
+        this.isOperational = true;
+    }
+}
+
+class InvalidCredentials extends AppError {
+    constructor(message="invalid credentials") {
+        super(401, message);
+        this.isOperational = true;
+    }
+}
+
+class InvalidPermision extends AppError {
+    constructor(message="forbidden") {
+        super(403, message);
+        this.isOperational = true;
+    }
+}
+
 const fail = (statusCode, message) => {
     return new AppError(statusCode, message);
 };
 
-export { fail, AppError };
+export {
+    fail,
+    AppError,
+    ValidationError,
+    InvalidCredentials,
+    InvalidPermision
+};

@@ -7,14 +7,17 @@ import {
     deleteUserController,
     updateUserController
 } from '../controllers/userController.js'
+import {authVerificationJWT} from '../middleware/auth.js'
+import {isAdmin} from "../middleware/role.js";
 
-const user = express.Router()
+const userRouter = express.Router()
 
-user.post('/create', addUserController);
-user.get('/', getAllUsersController);
-user.get('/:id', getUserController);
-user.patch('/:id', updateUserController);
-user.patch('/delete/:id', softDeleteUserController);
-user.delete('/delete/:id', deleteUserController);
+userRouter.use(authVerificationJWT);
+userRouter.post('/create', isAdmin, addUserController);
+userRouter.get('/', isAdmin, getAllUsersController);
+userRouter.get('/:id', isAdmin, getUserController);
+userRouter.patch('/:id', updateUserController);
+userRouter.patch('/delete/:id', softDeleteUserController);
+userRouter.delete('/delete/:id', isAdmin, deleteUserController);
 
-export {user};
+export {userRouter};
