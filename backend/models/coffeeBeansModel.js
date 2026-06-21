@@ -11,6 +11,7 @@ const addNewBeansPackage = ({
                                 description,
                                 image
                           }) => new Promise ((resolve, reject) => {
+
     const createQuery = 'INSERT INTO coffee (created_by_user_id, beans_name, origin, altitude, roast, characteristics, description, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
     const values = [
         created_by_user_id,
@@ -18,7 +19,7 @@ const addNewBeansPackage = ({
         origin,
         altitude,
         roast,
-        characteristics,
+        JSON.stringify(characteristics),
         description,
         image
     ];
@@ -33,11 +34,11 @@ const addNewBeansPackage = ({
                 if (err) {
                     reject(err);
                 } else {
-                    resolve(coffeeBeans);
+                    resolve(coffeeBeans[0]);
                 }
             })
         }
-    } )
+    });
 });
 
 const getAllBeansPacckages = () => new Promise((resolve, reject) => {
@@ -55,12 +56,29 @@ const getAllBeansPacckages = () => new Promise((resolve, reject) => {
             resolve(res);
         }
     });
-})
+});
 
-const getBeansPackageById = ({ id }) => new Promise((resolve, reject) => {
-    const selectQuery = 'SELECT * FROM coffee where id = ?';
+const getAllBeansPacckagesByUserId = ({ created_by_user_id }) => new Promise((resolve, reject) => {
 
-    db.query(selectQuery, [id], (err, res) => {
+    const selectQuery = 'select * from coffee where created_by_user_id = ? OR is_default=TRUE ORDER BY is_default DESC, beans_name ASC';
+
+    db.query(selectQuery, [created_by_user_id], (err, res) => {
+        if (err) {
+            reject(err);
+        }
+        else if (res.length === 0) {
+            reject(new NotFound("No Packages of Coffee Beans were found!"))
+        }
+        else {
+            resolve(res);
+        }
+    });
+});
+
+const getBeansPackageById = ({ id, created_by_user_id }) => new Promise((resolve, reject) => {
+    const selectQuery = 'SELECT * FROM coffee where id = ? AND created_by_user_id = ?';
+
+    db.query(selectQuery, [id, created_by_user_id], (err, res) => {
         if (err) {
             reject(err);
         }
@@ -73,24 +91,26 @@ const getBeansPackageById = ({ id }) => new Promise((resolve, reject) => {
     });
 });
 
-const deleteBeansPackage = ({ id }) => new Promise((resolve, reject) => {
-    const deleteQuery = 'DELETE FROM coffee WHERE id = ?';
+const deleteBeansPackage = ({ id, created_by_user_id }) => new Promise((resolve, reject) => {
+    const deleteQuery = 'DELETE FROM coffee WHERE id = ? AND created_by_user_id= ? AND is_default=FALSE';
+    const values = [id, created_by_user_id];
 
-    db.query(deleteQuery, [id], (deletedErr, resDelete) => {
+    db.query(deleteQuery, values, (deletedErr, resDelete) => {
         if (deletedErr) {
             reject(deletedErr);
         } else if (resDelete.affectedRows === 0) {
-            reject(new NotFound("Method not found!"))
+            reject(new NotFound("Coffee not found!"))
         }
         else {
             resolve({message: "Package of Coffee successfully deleted!"});
         }
-    })
-})
+    });
+});
 
 export {
     addNewBeansPackage,
     getAllBeansPacckages,
+    getAllBeansPacckagesByUserId,
     getBeansPackageById,
     deleteBeansPackage,
 };

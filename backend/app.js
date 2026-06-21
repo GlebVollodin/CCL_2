@@ -4,9 +4,11 @@ import {AppError} from './utils/fail.js';
 
 // routers
 import { indexRouter } from './routes/index.js';
-import { userRouter } from './routes/user.js';
+import { userRouter } from './routes/users.js';
 import { authRouter } from "./routes/auth.js";
-// import {methods} from './routes/methods.js'
+import { coffeeRouter } from "./routes/coffee.js";
+import { methodRouter } from './routes/methods.js'
+import { brewLogRouter } from './routes/brewLog.js';
 
 // db
 // import {config} from './config/database.js'
@@ -20,7 +22,9 @@ app.use(express.json());
 app.use('/api', indexRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/users', userRouter);
-// app.use('/api/methods', methodRouter);
+app.use('/api/coffee', coffeeRouter);
+app.use('/api/methods', methodRouter);
+app.use('/api/brew-logs', brewLogRouter);
 
 // Catch-all 404 handler for unknown routes
 app.use ((req, res, next) => {

@@ -4,25 +4,21 @@ import e from "express";
 
 const addNewBrewLog = ({
                            created_by_user_id,
-                           method_id,
-                           coffee_id,
                            title,
                            temperature,
                            grind_size,
                            dose,
-                           watter_grams,
+                           water_grams,
                            taste_rating
                             }) => new Promise ((resolve, reject) => {
-    const createQuery = 'INSERT INTO brew_log (created_by_user_id, beans_name, origin, altitude, roast, characteristics, description, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+    const createQuery = 'INSERT INTO brew_log (created_by_user_id, title, temperature, grind_size, dose, water_grams, taste_rating) VALUES (?, ?, ?, ?, ?, ?, ?)'
     const values = [
         created_by_user_id,
-        method_id,
-        coffee_id,
         title,
         temperature,
         grind_size,
         dose,
-        watter_grams,
+        water_grams,
         taste_rating
     ];
     db.query(createQuery, values, (err, result) => {
@@ -36,18 +32,18 @@ const addNewBrewLog = ({
                 if (err) {
                     reject(err);
                 } else {
-                    resolve(brewLog);
+                    resolve(brewLog[0]);
                 }
             })
         }
     });
 });
 
-const getAllBrewinglogs = () => new Promise((resolve, reject) => {
+const getAllBrewinglogs = ({ created_by_user_id }) => new Promise((resolve, reject) => {
 
-    const selectQuery = 'select * from brew_log';
+    const selectQuery = 'select * from brew_log where created_by_user_id = ?';
 
-    db.query(selectQuery, (err, res) => {
+    db.query(selectQuery, [created_by_user_id], (err, res) => {
         if (err) {
             reject(err);
         }
@@ -86,7 +82,7 @@ const deleteBrewLog = ({ id }) => new Promise((resolve, reject) => {
             reject(new NotFound("Brew log not found!"))
         }
         else {
-            resolve({message: "Package of Coffee successfully deleted!"});
+            resolve({message: "Brew log deleted!"});
         }
     })
 })

@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS coffee (
                                       roast ENUM('Light', 'Medium', 'Dark') NOT NULL,
                                       characteristics JSON DEFAULT NULL,
                                       description TEXT,
+                                      is_default BOOLEAN DEFAULT FALSE,
                                       image VARCHAR(255) DEFAULT NULL,
                                       FOREIGN KEY (created_by_user_id) REFERENCES users(id) ON DELETE SET NULL
 );
@@ -33,7 +34,8 @@ CREATE TABLE IF NOT EXISTS methods (
                                        temperature DECIMAL(4,1) NULL,
                                        grind_size ENUM('Extra fine', 'Fine', 'Medium', 'Coarse') NOT NULL,
                                        dose DECIMAL(5,1) NOT NULL,
-                                       water_grams INT NOT NULL,
+                                       water_grams DECIMAL(4,1) NOT NULL,
+                                       brew_ratio VARCHAR(20) DEFAULT NULL,
                                        is_default BOOLEAN DEFAULT FALSE,
                                        description TEXT,
                                        ritual_steps JSON,
@@ -44,16 +46,34 @@ CREATE TABLE IF NOT EXISTS methods (
 CREATE TABLE IF NOT EXISTS brew_log (
                                         id INT AUTO_INCREMENT PRIMARY KEY,
                                         created_by_user_id INT NOT NULL,
-                                        method_id INT NOT NULL,
-                                        coffee_id INT NOT NULL,
                                         title VARCHAR(100) NOT NULL,
                                         temperature DECIMAL(4,1) NULL,
                                         grind_size VARCHAR(50) NOT NULL,
                                         dose DECIMAL(5,1) NOT NULL,
-                                        water_grams INT NOT NULL,
-                                        taste_rating INT DEFAULT 0,
+                                        water_grams DECIMAL(4,1) NOT NULL,
+
+                                        taste_rating DECIMAL(2,1) DEFAULT 0.0,
+                                        CONSTRAINT chk_taste_rating CHECK (taste_rating >= 0.0 AND taste_rating <= 5.0),
+
                                         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                                        FOREIGN KEY (created_by_user_id) REFERENCES users(id) ON DELETE CASCADE,
-                                        FOREIGN KEY (method_id) REFERENCES methods(id),
-                                        FOREIGN KEY (coffee_id) REFERENCES coffee(id)
+                                        FOREIGN KEY (created_by_user_id) REFERENCES users(id) ON DELETE CASCADE
+#                                         FOREIGN KEY (method_id) REFERENCES methods(id),
+#                                         FOREIGN KEY (coffee_id) REFERENCES coffee(id)
 );
+
+select * from brew_log;
+TRUNCATE TABLE brew_log;
+
+ALTER TABLE methods
+    MODIFY COLUMN water_grams DECIMAL(4,1);
+
+ALTER TABLE brew_log
+    ADD CONSTRAINT chk_taste_rating CHECK (taste_rating >= -5.0 AND taste_rating <= 5.0);
+
+ALTER TABLE brew_log
+    DROP CHECK chk_taste_rating;
+
+
+ALTER TABLE methods ADD COLUMN brew_ratio VARCHAR(20) DEFAULT NULL;
+
+select * from users WHERE id = 4 AND deleted = false;

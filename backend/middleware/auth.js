@@ -1,29 +1,38 @@
 import jwt from 'jsonwebtoken';
+import { getUserById } from "../models/userModel.js";
 import {
+    AppError,
     InvalidCredentials,
-    InvalidPermision
+    InvalidPermision, NotFound
 } from "../utils/fail.js";
 
 const authVerificationJWT = async (req, res, next) => {
     const ACCESS_TOKEN = process.env.JWT_SECRET;
     const authHeader = req.headers.authorization;
 
-    if (!authHeader) {
-        return next(new InvalidCredentials("Unauthorized!"));
-    }
+    try {
+        if (!authHeader) {
+            return next(new InvalidCredentials("Unauthorized!"));
+        }
 
-    const token = authHeader.split(" ")[1];
+        const token = authHeader.split(" ")[1];
 
-    if (!token) {
-        return next(new InvalidCredentials("Unauthorized!"));
-    }
+        if (!token) {
+            return next(new InvalidCredentials("Unauthorized!"));
+        }
 
-    jwt.verify(token, ACCESS_TOKEN, (err, payload) => {
-        if (err) return next(new InvalidPermision());
+        const verifyToken = jwt.verify(token, ACCESS_TOKEN);
 
-        req.user = payload;
+        req.user = verifyToken;
         next();
-    })
+
+    } catch (error) {
+        if (error) return next(new InvalidPermision());
+
+        if (error instanceof NotFound) {
+            return next(new InvalidCredentials("Authentication failed: User no longer exists."));
+        }
+    }
 
 }
 

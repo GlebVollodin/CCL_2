@@ -62,6 +62,54 @@ TODOs:
    type => brewing_type, name => method_name, name => beans_name
 ---
 
+## Day Nr. 4 – [18.06.2026]
+✅ **What I worked on today:**
+- [x] worked on models and controllers for the `coffee` and `methods` entities. 
+- [X] I worked out the logic for displaying default (system) methods alongside user-defined methods.
+
+💡 **Biggest learning:**
+- I understood the nuances of how logical operators work in SQL queries. I found a bug that caused the database to return nothing because I used AND instead of OR in the WHERE clause: created_by_user_id = ? OR is_default = TRUE 
+
+## Day Nr. 5 – [19.06.2026]
+✅ **What I worked on today:**
+- [X] I designed the brew_log table.
+- [X] I changed the data type for grind_size from a fixed ENUM to VARCHAR(50) to allow users to enter custom values (for example, "22 clicks on Comandante").
+- [X] Fineshed and give snick Pic of my Visual Prototype
+💡 **Biggest learning:**
+- I understood the nuances of how logical operators work in SQL queries. I found a bug that caused the database to return nothing because I used AND instead of OR in the WHERE clause: created_by_user_id = ? OR is_default = TRUE
+
+## Day Nr. 6 – [20.06.2026]
+✅ **What I worked on today:**
+- [X] I worked on data integrity at the database level.
+- [X] I changed the data type for grind_size from a fixed ENUM to VARCHAR(50) to allow users to enter custom values (for example, "22 clicks on Comandante").
+- [X] Implemented recive feedback from Designer tutor
+
+💡 **Biggest learning:**
+- I understood the nuances of how logical operators work in SQL queries. I found a bug that caused the database to return nothing because I used AND instead of OR in the WHERE clause: created_by_user_id = ? OR is_default = TRUE
+
+
+## Day Nr. 7 – [21.06.2026]
+
+Check validation TODOs:
+1) Temperature should be number (condition number > 110 => 'Do you want make coffee or magma bevergi?)
+2) Watter grams shoud be positive number (condition number > 0 )
+3) Test rating shoud be number (condition from -5 to 5, cant be less or gross)
+
+ **What I worked on today:**
+- [X] I added an algorithm to calculate the brew_ratio, which automatically divides the water by the coffee and stores the result as "1:15"
+- [X] Implement more strong validation on the brew_log controller
+- [X] Deicede to change dataType for teste_rating. DECIMAL(2,1) CHECK (taste_rating >= -5.0 AND taste_rating <= 5.0)
+💡 **Biggest learning:**
+- In some cases, excessive normalization of tables can actually hinder and complicate the reading of the database and subsequent interaction with it.
+
+📌 **Notes for tomorrow:**
+TODOs:
+1) Recognize which hooks I shoud use in my front part;
+2) Define tailwind css params (config, main styles);
+3) Add fetch API file scr/service/api.js;
+4) General structure /pages, /components, /services, /context
+---
+
 > 🗓️ Add or remove day entries as needed to match the actual number of working days in your CCL.
 
 ---

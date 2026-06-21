@@ -1,5 +1,8 @@
 import {config as db} from '../config/database.js';
-import {AppError} from "../utils/fail.js";
+import {
+    AppError,
+    NotFound
+} from "../utils/fail.js";
 
 const findUserByEmail = ({ email }) => new Promise((resolve, reject) => {
     const checkQuery = 'SELECT * FROM users WHERE email = ?';
@@ -10,8 +13,9 @@ const findUserByEmail = ({ email }) => new Promise((resolve, reject) => {
         } else {
             resolve(data.length ? data[0] : null);
         }
-    })
-})
+    });
+});
+
 
 const addUser = ({ name, nick_name, email, password_hash, role, avatar }) => new Promise ((resolve, reject) => {
 
@@ -29,7 +33,7 @@ const addUser = ({ name, nick_name, email, password_hash, role, avatar }) => new
                 if (err2) {
                     reject(err2);
                 } else {
-                    resolve(user)
+                    resolve(user[0])
                 }
             })
         }
@@ -45,7 +49,7 @@ const getAllUsers = () => new Promise((resolve, reject) => {
             reject(err);
         }
         else if (res.length === 0) {
-            reject(new AppError(404, "User not found!"))
+            reject(new NotFound("User not found!"))
         }
         else {
             resolve(res);
@@ -56,15 +60,15 @@ const getAllUsers = () => new Promise((resolve, reject) => {
 const getUserById = ({ id }) => new Promise((resolve, reject) => {
     const selectQuery = 'SELECT * FROM users where id = ?';
 
-    db.query(selectQuery, [id], (err, res) => {
+    db.query(selectQuery, [id],(err, res) => {
         if (err) {
             reject(err);
         }
         else if (res.length === 0) {
-            reject(new AppError(404, "User not found!"))
+            reject(new NotFound("User not found!"));
         }
         else {
-            resolve(res);
+            resolve(res[0]);
         }
     });
 });
@@ -81,7 +85,7 @@ const updateUser = ({ id, updateFields }) => new Promise((resolve, reject) => {
         if (updateErr) {
             reject(updateErr);
         } else if (res.affectedRows === 0) {
-            reject(new AppError(404, "User not found!"))
+            reject(new NotFound("User not found!"))
         }
         else {
             const selectQuery = 'SELECT * FROM users WHERE id = ?';
@@ -89,7 +93,7 @@ const updateUser = ({ id, updateFields }) => new Promise((resolve, reject) => {
                 if (selectErr) {
                     reject(selectErr);
                 } else {
-                    resolve(res);
+                    resolve(res[0]);
                 }
             })
         }
@@ -103,7 +107,7 @@ const softDeleteUser = ({ id }) => new Promise((resolve, reject) => {
         if (deletedErr) {
             reject(deletedErr);
         } else if (res.affectedRows === 0) {
-            reject(new AppError(404, "User not found!"))
+            reject(new NotFound("User not found!"))
         }
         else {
             resolve({message: "User successfully deleted!"});
@@ -118,7 +122,7 @@ const deleteUser = ({ id }) => new Promise((resolve, reject) => {
         if (deletedErr) {
             reject(deletedErr);
         } else if (resDelete.affectedRows === 0) {
-            reject(new AppError(404, "User not found!"))
+            reject(new NotFound("User not found!"))
         }
         else {
             resolve({message: "User successfully deleted forever!"});
