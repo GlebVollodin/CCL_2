@@ -1,3 +1,5 @@
+// Base custom error class that extends the built-in Node.js Error class.
+// This allows you to standardize how all errors look across your application.
 class AppError extends Error {
     constructor(statusCode, message) {
         super(Array.isArray(message) ? message.join(', ') : message);

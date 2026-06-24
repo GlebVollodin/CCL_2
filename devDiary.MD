@@ -106,9 +106,71 @@ Check validation TODOs:
 TODOs:
 1) Recognize which hooks I shoud use in my front part;
 2) Define tailwind css params (config, main styles);
-3) Add fetch API file scr/service/api.js;
+- DaisyUI
+  - shadcn/ui
+3) Налаштування API-клієнта (Найважливіший крок)
+4) Add fetch API file scr/service/api.js;
 4) General structure /pages, /components, /services, /context
 ---
+
+## Day Nr. 8 – [22.06.2026]
+
+Check validation TODOs:
+
+**What I worked on today:**
+- [X] 
+
+💡 **Biggest learning:**
+Using context in react tree, for inizialazing error toasts. To avoid repetitional inzializing error hadlers in each component where uses fetch Req. 
+Just makes one global error handler component (toast) in project and then just use them via useContext() in follow child compopnents in tree.
+
+
+📌 **Notes for tomorrow:**
+
+
+### pages:
+1. Авторизація та Користувач
+
+   /login та /register: Тут нам знадобляться класичні форми.
+
+        Компоненти: Form, Input, Label, Button.
+
+   /profile: Сторінка для управління даними (ім'я, email, завантаження аватара).
+
+        Компоненти: Avatar, Card (для оформлення блоку профілю), AlertDialog (для безпечного видалення акаунту softDeleteUser).
+
+☕ 2. Головний Контент (Discovery)
+
+    / (Home page): Твоя головна вітрина. Можливо, тут буде стрічка останніх записів або список методів заварювання.
+
+    /method/:id: Детальна сторінка конкретного методу (наприклад, V60). Тут буде багато тексту, інструкції "The Ritual" та параметри.
+
+        Компоненти: Card, Badge (для тегів, наприклад, "Pour Over", "Immersion"), Separator (щоб гарно відділяти блоки тексту).
+
+📝 3. Кавовий Щоденник (Core Feature)
+
+    /add-brew-log: Найважливіша форма застосунку.
+
+        Компоненти: Крім базових інпутів, знадобиться Select (випадаючий список для вибору методу/зерна) та, можливо, Textarea для нотаток про смак.
+
+    /brew-log/:id: Детальний перегляд одного збереженого запису (з усіма пропорціями, оцінками та коментарями).
+
+---
+
+## Day Nr. 8 – [24.06.2026]
+
+### TODOs:
+- Tost Error validation
+
+**What I worked on today:**
+- [X] 
+📌 **Notes for tomorrow:**
+
+---
+
+## Additional links
+
+https://ecampus.ustp.at/pluginfile.php/1324799/mod_resource/content/3/CCL2_Information_and_Scope_2026.pdf
 
 > 🗓️ Add or remove day entries as needed to match the actual number of working days in your CCL.
 

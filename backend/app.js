@@ -1,6 +1,10 @@
 import dotenv from 'dotenv';
 import express from 'express';
-import {AppError} from './utils/fail.js';
+import fileUpload from 'express-fileupload';
+import { fileURLToPath } from 'url';
+import cors from 'cors';
+import { AppError } from './utils/fail.js';
+import path from "path";
 
 // routers
 import { indexRouter } from './routes/index.js';
@@ -10,15 +14,21 @@ import { coffeeRouter } from "./routes/coffee.js";
 import { methodRouter } from './routes/methods.js'
 import { brewLogRouter } from './routes/brewLog.js';
 
-// db
-// import {config} from './config/database.js'
+// Loads environment variables from the .env file into process.env
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const port = process.env.OWN_PORT;
 
-
+app.use(cors());
 app.use(express.json());
+
+app.use(fileUpload());
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
 app.use('/api', indexRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/users', userRouter);
@@ -31,6 +41,8 @@ app.use ((req, res, next) => {
     next(new AppError(404, "Endpoint not found"));
 });
 
+
+// Global Error Handling Middleware.
 app.use((err, req, res, next) => {
     if (!err.isOperational) {
         console.error(err);
@@ -40,13 +52,10 @@ app.use((err, req, res, next) => {
         return res.status(400).json({ error: "Invalid JSON body" });
     }
 
-    // if (err.code === "LIMIT_FILE_SIZE") {
-    //     return res.status(400).json({ error: "Uploaded file is too large" });
-    // }
-
     const statusCode = err.statusCode || 500;
     const message = err.isOperational ? err.message : "Internal server error";
 
+    // ADDED: Return a standardized format { status, message }
     res.status(statusCode).json({ error: message });
 });
 

@@ -1,5 +1,10 @@
-# WCAG check-list
+# WCAG check-list (A level)
 
+---
+### Tools:
+https://www.w3.org/WAI/eval/report-tool/evaluation/audit-sample
+Color contrast cheker
+LightHouse
 ---
 ### TODOs:
 - [ ] 1.1.1 Non-text Content (A)

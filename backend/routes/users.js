@@ -16,8 +16,8 @@ userRouter.use(authVerificationJWT);
 userRouter.post('/create', isAdmin, addUserController);
 userRouter.get('/', isAdmin, getAllUsersController);
 userRouter.get('/:id', isAdmin, getUserController);
-userRouter.patch('/:id', updateUserController);
-userRouter.patch('/delete/:id', softDeleteUserController);
+userRouter.patch('/', updateUserController);
+userRouter.patch('/delete/', softDeleteUserController);
 userRouter.delete('/delete/:id', isAdmin, deleteUserController);
 
-export {userRouter};
+export { userRouter };

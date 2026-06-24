@@ -4,7 +4,11 @@ import {
     findUserByEmail,
     addUser
 } from '../models/userModel.js';
-import {AppError, InvalidCredentials, ValidationError} from "../utils/fail.js";
+import {
+    AppError,
+    InvalidCredentials,
+    ValidationError
+} from "../utils/fail.js";
 
 const registerUser = async (req, res, next) => {
     const {name, nick_name, email, password_hash} = req.body
@@ -43,6 +47,8 @@ const registerUser = async (req, res, next) => {
 
 const loginUser = async (req, res, next) => {
     const {email, password} = req.body
+
+    // console.log(email)
 
     const errors = []
 
@@ -84,7 +90,7 @@ const loginUser = async (req, res, next) => {
                 }
 
                 const token = jwt.sign(payload, process.env.JWT_SECRET, options)
-                return res.status(200).json({token :token})
+                return res.status(200).json({message: "User successfully logined!", token :token})
             }
         } catch (err) {
             next(err);

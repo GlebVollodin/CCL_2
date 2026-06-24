@@ -100,6 +100,27 @@ const updateUser = ({ id, updateFields }) => new Promise((resolve, reject) => {
     });
 });
 
+const updateAvatar = ({ id, avatarUrl }) => new Promise((resolve, reject) => {
+    const updateQuery = "UPDATE users SET avatar = ? WHERE id = ? AND deleted = FALSE";
+    // FIXED: The order must strictly match the '?' in the query (avatar first, id second)
+    const values = [avatarUrl, id];
+
+    db.query(updateQuery, values, (err, result) => {
+        if (err) {
+            return reject(err);
+        }
+        if (result.affectedRows === 0) {
+            return reject(new NotFound("User not found"));
+        }
+
+        const selectQuery = "SELECT id, name, email, role, avatar, created_date FROM users WHERE id = ?";
+        db.query(selectQuery, [id], (selectErr, users) => {
+            if (selectErr) return reject(selectErr);
+            resolve(users[0]);
+        });
+    });
+});
+
 const softDeleteUser = ({ id }) => new Promise((resolve, reject) => {
     const updateQuery = 'UPDATE users SET deleted=true where id = ?';
 
@@ -136,6 +157,7 @@ export {
     getAllUsers,
     getUserById,
     updateUser,
+    updateAvatar,
     softDeleteUser,
     deleteUser
 };

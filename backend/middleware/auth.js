@@ -15,6 +15,7 @@ const authVerificationJWT = async (req, res, next) => {
             return next(new InvalidCredentials("Unauthorized!"));
         }
 
+        // .split(" ")[1] extracts just the token string itself.
         const token = authHeader.split(" ")[1];
 
         if (!token) {
@@ -24,6 +25,8 @@ const authVerificationJWT = async (req, res, next) => {
         const verifyToken = jwt.verify(token, ACCESS_TOKEN);
 
         req.user = verifyToken;
+
+        // Moves the request forward to the next middleware or controller in the chain.
         next();
 
     } catch (error) {

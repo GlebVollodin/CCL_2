@@ -3,6 +3,8 @@ const isAdmin = (req, res, next) => {
     if(req.user?.role !== "admin") {
         return res.status(403).json({ error: "Forbidden" });
     }
+
+    // If they are an admin, allow the request to proceed.
     next();
 }
 

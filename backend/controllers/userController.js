@@ -7,7 +7,11 @@ import {
     softDeleteUser,
     deleteUser
 } from '../models/userModel.js';
-import {AppError, ValidationError} from "../utils/fail.js";
+import {
+    AppError,
+    ValidationError
+} from "../utils/fail.js";
+import path from 'path';
 
 
 const addUserController = async (req, res, next) => {
@@ -60,7 +64,7 @@ const getUserController = async (req, res, next) => {
 };
 
 const updateUserController = async (req, res, next) => {
-    const id = req.params.id;
+    const id = req.user.id;
     const updateFields = req.body
 
     try {
@@ -70,12 +74,45 @@ const updateUserController = async (req, res, next) => {
         next(err);
     }
 }
+const uploadAvatarController = async (req, res, next) => {
+    const userId = req.user.id;
 
-const softDeleteUserController = async (req, res, next) => {
-    // const {id} = req.user.id;
+    if (!req.files || !req.files.avatar) {
+        return res.status(400).json({ message: "Avatar file is required" });
+    }
+
+    const avatar = req.files.avatar;
+
+    if (!avatar.mimetype.startsWith('image/')) {
+        return res.status(400).json({ message: "File must be an image" });
+    }
+
+    const filename = `${Date.now()}_${avatar.name.replace(/\s+/g, '_')}`;
+
+    const uploadPath = path.join(process.cwd(), 'uploads', filename);
 
     try {
-        const result = await softDeleteUser({id: req.params.id});
+        // 5. Move the file using express-fileupload's built-in method
+        await avatar.mv(uploadPath);
+
+        // 6. Save the relative path in the database so the frontend can easily fetch it
+        const avatarUrl = `/uploads/${filename}`;
+        const updatedUser = await updateAvatar({ id: userId, avatarUrl });
+
+        return res.status(200).json({
+            message: "Avatar uploaded successfully",
+            avatar_url: avatarUrl,
+            user: updatedUser,
+        });
+
+    } catch (err) {
+        next(err);
+    }
+};
+
+const softDeleteUserController = async (req, res, next) => {
+    try {
+        const result = await softDeleteUser({id: req.user.id});
         res.status(200).json(result);
     } catch (err) {
         next(err);

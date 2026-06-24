@@ -77,3 +77,7 @@ ALTER TABLE brew_log
 ALTER TABLE methods ADD COLUMN brew_ratio VARCHAR(20) DEFAULT NULL;
 
 select * from users WHERE id = 4 AND deleted = false;
+
+select * from users;
+
+UPDATE users SET deleted=0 where id = 4;
