@@ -47,6 +47,7 @@ CREATE TABLE IF NOT EXISTS brew_log (
                                         id INT AUTO_INCREMENT PRIMARY KEY,
                                         created_by_user_id INT NOT NULL,
                                         title VARCHAR(100) NOT NULL,
+                                        method_name VARCHAR(100) NOT NULL,
                                         temperature DECIMAL(4,1) NULL,
                                         grind_size VARCHAR(50) NOT NULL,
                                         dose DECIMAL(5,1) NOT NULL,
@@ -64,11 +65,11 @@ CREATE TABLE IF NOT EXISTS brew_log (
 select * from brew_log;
 TRUNCATE TABLE brew_log;
 
-ALTER TABLE methods
-    MODIFY COLUMN water_grams DECIMAL(4,1);
+ALTER TABLE brew_log
+    MODIFY COLUMN testing_notes VARCHAR(500);
 
 ALTER TABLE brew_log
-    ADD CONSTRAINT chk_taste_rating CHECK (taste_rating >= -5.0 AND taste_rating <= 5.0);
+    ADD COLUMN testing_notes VARCHAR(250);
 
 ALTER TABLE brew_log
     DROP CHECK chk_taste_rating;

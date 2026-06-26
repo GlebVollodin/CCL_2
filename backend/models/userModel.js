@@ -79,6 +79,7 @@ const updateUser = ({ id, updateFields }) => new Promise((resolve, reject) => {
 
     const updateValues = [...Object.values(updateFields), id];
 
+    console.log(id, updateValues)
     const updateQuery = `UPDATE users SET ${setClause} WHERE id = ?`;
 
     db.query(updateQuery, updateValues, (updateErr, res) => {

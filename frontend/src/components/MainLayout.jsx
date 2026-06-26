@@ -4,7 +4,7 @@ import Footer from "./Footer";
 
 export default function MainLayout() {
     return (
-        <div className="flex min-h-screen flex-col bg-background text-foreground">
+        <div className="flex min-h-screen flex-col bg-popover text-foreground">
 
             <TopNavBar />
 

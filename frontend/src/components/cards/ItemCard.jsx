@@ -7,7 +7,7 @@ export default function ItemCard({ id, title, description, icon: Icon, character
     console.log(description)
 
     return (
-        <Card className="flex h-full flex-col justify-between border-border bg-card p-5 transition-all duration-300 hover:shadow-md hover:border-primary/40">
+        <Card className="flex h-full flex-col rounded-none justify-between border-border bg-card p-5 transition-all duration-300 hover:shadow-md hover:border-primary/40">
 
             <div>
                 <CardHeader className="flex flex-row items-center space-x-4 p-0 pb-3">
@@ -32,8 +32,8 @@ export default function ItemCard({ id, title, description, icon: Icon, character
                                     key={index}
                                     className="inline-flex items-center rounded bg-secondary/40 px-2 py-0.5 text-xs font-medium text-foreground border border-border/30"
                                 >
-                  {char}
-                </span>
+                                {char}
+                                </span>
                             ))}
                         </div>
                     )}
@@ -42,7 +42,7 @@ export default function ItemCard({ id, title, description, icon: Icon, character
 
             <CardFooter className="p-0 pt-2">
                 <Button asChild variant="link" className="group p-0 text-base font-semibold text-primary hover:no-underline">
-                    <Link to={`/method/${id}`} className="flex items-center">
+                    <Link to={`/methods/${id}`} className="flex items-center">
                         Start Brew
                         <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                     </Link>

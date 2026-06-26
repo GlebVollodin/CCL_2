@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card.jsx";
 
 export default function ParametCard({ icon: Icon, label, value, subValue }) {
     return (
-        <Card className="border-border bg-card transition-all hover:border-primary/50">
+        <Card className="border-border bg-card rounded-none transition-all hover:border-primary/50">
             <CardContent className="flex flex-col items-center justify-center p-4 text-center">
                 {Icon && <Icon className="mb-2 h-6 w-6 text-primary" />}
 

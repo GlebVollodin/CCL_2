@@ -1,30 +1,37 @@
 import {config as db} from '../config/database.js';
-import {AppError, NotFound} from "../utils/fail.js";
-import e from "express";
+import {NotFound} from "../utils/fail.js";
 
 const addNewBrewLog = ({
                            created_by_user_id,
                            title,
+                           method_name,
                            temperature,
                            grind_size,
                            dose,
                            water_grams,
-                           taste_rating
+                           taste_rating,
+                           testing_notes
                             }) => new Promise ((resolve, reject) => {
-    const createQuery = 'INSERT INTO brew_log (created_by_user_id, title, temperature, grind_size, dose, water_grams, taste_rating) VALUES (?, ?, ?, ?, ?, ?, ?)'
+    const createQuery = 'INSERT INTO brew_log (created_by_user_id, title, method_name, temperature, grind_size, dose, water_grams, taste_rating, testing_notes) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
     const values = [
         created_by_user_id,
         title,
+        method_name,
         temperature,
         grind_size,
         dose,
         water_grams,
-        taste_rating
+        taste_rating,
+        testing_notes
     ];
     db.query(createQuery, values, (err, result) => {
         if (err) {
-            reject(err);
-        } else {
+            if (err.errno === 1406) {
+                reject(new AppError(400, 'Data too long!'));
+            }
+            return reject(err);
+        }
+        else {
             const selectQuery = 'SELECT * FROM brew_log WHERE id = ?';
             const id = [result.insertId];
 

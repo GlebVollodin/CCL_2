@@ -9,6 +9,9 @@
 #authLogo {
   font-size: 48px;
 }
+#authLogoFooter {
+  font-size: 32px;
+}
 
 button {
   cursor: pointer;
@@ -16,16 +19,34 @@ button {
 h1 {
   font-size: 32px;
 }
+
+h2 {
+  font-size: 18px;
+}
+#inputError {
+  font-size: 14px;
+}
+p {
+  font-size: 18px;
+}
 span {
   font-size: 16px;
 }
 
-:root {
-  /* Ether Coffee Palette */
-  --background: #FFF8F5; /* Warm Cream */
-  --foreground: #38220F; /* Deep Espresso Brown */
+@media (max-width: 500px) {
+  #authLogo {
+    font-size: 30px;
+  }
 
-  --card: #FFF8F5;
+}
+
+
+:root {
+  --background: #FFF8F5;
+  --foreground: #38220F;
+
+  --card: #FAF2EE;
+  --forum: #FFFFFF;
   --card-foreground: #38220F;
 
   --popover: #FFF8F5;
@@ -98,6 +119,7 @@ span {
   --color-sidebar: var(--sidebar);
   --color-ring: var(--ring);
   --color-input: var(--input);
+  --color-forum: var(--forum);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-destructive-soft: var(--destructive-soft);

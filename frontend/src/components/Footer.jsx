@@ -10,7 +10,7 @@ export default function Footer() {
     ];
 
     return (
-        <footer className="w-full border-t border-border bg-background">
+        <footer className="w-full border-t border-border bg-popover">
 
             <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-4 sm:px-6 lg:px-8 py-[10%] md:flex-row md:py-12">
 
@@ -18,8 +18,7 @@ export default function Footer() {
                     to="/"
                     className="flex items-center space-x-2 outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                 >
-                    <Coffee className="h-6 w-6 text-primary" />
-                    <span className="text-xl font-bold tracking-tight text-primary font-sans">
+                    <span id="authLogoFooter" className="text-xl tracking-tight text-primary font-sans">
             Ether Coffee
           </span>
                 </Link>

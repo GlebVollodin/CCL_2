@@ -14,11 +14,13 @@ const createBrewLogController = async (req, res, next) => {
 
     const {
         title,
+        method_name,
         temperature,
         grind_size,
         dose,
         water_grams,
-        taste_rating
+        taste_rating,
+        testing_notes
     } = req.body;
 
     const errors = []
@@ -52,11 +54,13 @@ const createBrewLogController = async (req, res, next) => {
             const result = await addNewBrewLog({
                 created_by_user_id: userId,
                 title,
+                method_name,
                 temperature,
                 grind_size,
                 dose,
                 water_grams,
-                taste_rating
+                taste_rating,
+                testing_notes
             });
             res.status(201).json(result);
         } catch (err) {
@@ -81,7 +85,7 @@ const getBrewLogByIdController = async (req, res, next) => {
 
     try {
         const result = await getBrewLogById({ id });
-        res.status(200).json(result);
+        res.status(200).json(result[0]);
     } catch (err) {
         next(err);
     }

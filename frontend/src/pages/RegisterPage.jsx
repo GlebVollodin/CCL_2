@@ -61,10 +61,6 @@ export default function RegisterPage() {
 
         setIsSubmitted(true);
 
-        // if (nameError || emailError || passwordError || confirmPasswordError) {
-        //     return;
-        // }
-
         setIsLoading(true);
 
         try {
@@ -89,12 +85,12 @@ export default function RegisterPage() {
         }
 
         if (isTouched || Submitted) {
-            return <p className="text-xs text-destructive mt-1">{message}</p>;
+            return <p id="inputError" className="text-xs text-destructive mt-1">{message}</p>;
         }
     };
 
     return (
-        <div className="w-full max-w-md rounded-none border border-border bg-card p-8 mb-10 mt-10 shadow-sm">
+        <div className="w-full max-w-md rounded-none border border-border bg-forum p-8 mb-10 mt-10 shadow-sm">
 
             <h1 className="mb-6 text-center text-2xl text-primary-headline">
                 Join our community

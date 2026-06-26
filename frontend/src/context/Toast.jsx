@@ -3,9 +3,7 @@ import {CircleCheck, Info} from "lucide-react";
 
 const createToastContext = createContext();
 
-/*
-TODO:eleborating with useRef hook, how is help with overloading
- */
+
 
 export default function ToastProvider({ children} ) {
     const [toasts, setToast] = useState([]);
@@ -33,7 +31,6 @@ export default function ToastProvider({ children} ) {
     })
     return (
         <createToastContext.Provider value={{ addToast }} >
-            {/*ToastProvider cover <App />-(child comp) thats allows provide access to context*/}
             {children}
             <div className="fixed top-[15%] left-1/2 -translate-x-1/2 text-center z-[100]">
                 {toasts.map((toast) => (

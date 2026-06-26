@@ -157,10 +157,17 @@ Just makes one global error handler component (toast) in project and then just u
 
 ---
 
-## Day Nr. 8 – [24.06.2026]
+## Day Nr. 9 – [25.06.2026]
 
 ### TODOs:
-- Tost Error validation
+- Chnage bg colors for all forms
+-
+      if (formData.testing_notes?.length > 500) {
+          errors.testing_notes = "Must be less 500 characters.";
+      }
+-         <div className="w-full max-w-6xl mx-auto p-4 md:p-8 space-y-16">
+
+- Ask AI to check For ARIA creteria tegs and in genereal Assebility (esspecialy Labels and keyboard nav, links detected)
 
 **What I worked on today:**
 - [X] 
@@ -184,25 +191,34 @@ https://ecampus.ustp.at/pluginfile.php/1324799/mod_resource/content/3/CCL2_Infor
 
 ### 🌟 What worked well for you during the CCL?
 
-
+My Overall, my attitude and consideration.
+Documantation stuff (preparing overReview, entiries, )
+And Im starting going out. Many wishes and strugles to implement what exatly you want.
 
 ---
 
 ### 🧩 What were your biggest challenges or struggles?
 
+For me personaly with absract predicting. I mean predicting a feature arhitecture of my web app in creating tables and theriirs reletations between, to predict how it would be work
+And for that reason during the deloping redesign data types for some columns.
+Prioritizing features. Means i havent finished my part of planned task (for example method page in frontend) but i start focusing on out scope features like Toasts, since I was inspired and starting think about feature possobilietis of project
+Playing with styling to correct adjast elements in loyaout to represent own Figma draft.
+And with explonation. 
 
-
+I would work with that better with explonation.
 ---
 
 ### 🔍 What did you manage to understand better during these two weeks?
 
-
+How works with react, since in SSC and FwOC project I was focused mostly in backed i didnt really touched with frontend, but starting my own project CCL project i have started familurar with Hooks and rendering cocept, not fully sure. 
+Also I didnt think about it before but notice I can staying on work flow more then 4 hours without food, because in one day I spend 10 hours working with my project
 
 ---
 
 ### 🕳️ What do you still struggle with?
 
-
+Be honestly I dont care about about tech stuff, since eassy to read or ask AI to elaborating and with practicing to just. 
+Explonation. And thinking people can devour me, thats interept me to focusing on the pitch and during just defoult conversation where i try to explain my idea
 
 ---
 

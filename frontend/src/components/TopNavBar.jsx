@@ -1,6 +1,15 @@
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import {
+    Link,
+    useNavigate,
+    useLocation
+} from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+    Avatar,
+    AvatarFallback,
+    AvatarImage
+} from "@/components/ui/avatar";
+
 import {
     Sheet,
     SheetContent,
@@ -15,7 +24,12 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Menu, Coffee, User, LogOut } from "lucide-react";
+import {
+    Menu,
+    Coffee,
+    User,
+    LogOut
+} from "lucide-react";
 
 export default function TopNavBar() {
     const navigate = useNavigate();
@@ -30,9 +44,10 @@ export default function TopNavBar() {
 
     const navLinks = [
         { name: "Home", path: "/" },
-        { name: "My Brew logs", path: "/add-brew-log" },
-        { name: "Logout", path: "/methods/:id" },
+        { name: "Add Brew log", path: "/add-brew-log" }
     ];
+
+    const userSettingPage = {name: "Profile", path: "/user"};
 
     return (
         <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-sm">
@@ -50,9 +65,9 @@ export default function TopNavBar() {
                         <Link
                             key={link.path}
                             to={link.path}
-                            className={`text-sm text-primary-text font-medium transition-colors hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm px-1 py-0.5 ${
+                            className={`text-lg text-primary-text font-medium transition-colors hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm px-1 py-0.5 ${
                                 isActive(link.path)
-                                    ? "text-primary font-semibold"
+                                    ? "text-primary font-semibold border-b-2 border-ring"
                                     : "text-muted-fobreground"
                             }`}
                         >
@@ -78,7 +93,7 @@ export default function TopNavBar() {
                                 </DropdownMenuLabel>
                                 <DropdownMenuSeparator className="bg-border" />
                                 <DropdownMenuItem asChild className="cursor-pointer focus:bg-secondary/50">
-                                    <Link to="/profile" className="flex items-center w-full">
+                                    <Link to="/user" className="flex items-center w-full">
                                         <User className="mr-2 h-4 w-4" /> Profile Settings
                                     </Link>
                                 </DropdownMenuItem>
@@ -120,6 +135,17 @@ export default function TopNavBar() {
                                             {link.name}
                                         </Link>
                                     ))}
+                                    <Link
+                                        key={userSettingPage.path}
+                                        to={userSettingPage.path}
+                                        className={`text-lg font-medium py-2 transition-colors hover:text-primary ${
+                                            isActive(userSettingPage.path)
+                                                ? "text-primary font-bold border-l-2 border-primary pl-2"
+                                                : "text-muted-foreground pl-2"
+                                        }`}
+                                    >
+                                        {userSettingPage.name}
+                                    </Link>
 
                                     <div className="pt-4 border-t border-border/60">
                                         <Button

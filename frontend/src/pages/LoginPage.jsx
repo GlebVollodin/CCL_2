@@ -75,11 +75,11 @@ export default function LoginPage() {
         }
 
         if (isTouched || sumbited) {
-            return <p className="text-xs text-red-400">{message}</p>;
+            return <p id="inputError" className="text-xs text-red-400">{message}</p>;
         }
     };
     return (
-        <div className="bg-card w-full max-w-md rounded-none border border-border p-8 mb-10 mt-10 shadow-sm">
+        <div className="bg-forum w-full max-w-md rounded-none border border-border p-8 mb-10 mt-10 shadow-sm">
 
             <h1 className="mb-1 text-center text-2xl text-primary-headline">
                 Welcome Back
@@ -87,8 +87,6 @@ export default function LoginPage() {
             <span className="mb-10 italic flex flex-col text-center text-sm text-muted-foreground ">
                 Enter your credentials to access your roastery dashboard.
             </span>
-
-            {/*{error && <div className="text-red-500">{error}</div>}*/}
 
             <form className="flex flex-col gap-4 w-full" onSubmit={handleLogin}>
 
