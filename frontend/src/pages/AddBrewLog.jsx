@@ -101,7 +101,7 @@ export default function AddBrewLog() {
         }
     };
 
-    const inputStyle = "bg-transparent placeholder:opacity-70 border-primary border-0 border-b-2 rounded-none shadow-none transition-all focus-visible:border-2 focus-visible:rounded-md focus-visible:ring-0";
+    const inputStyle = "text-[16px] bg-transparent placeholder:opacity-70 border-primary border-0 border-b-2 rounded-none shadow-none transition-all focus-visible:border-2 focus-visible:rounded-md focus-visible:ring-0";
 
     const showErrorMessage = (fieldName) => {
         const message = errors[fieldName];
@@ -113,176 +113,180 @@ export default function AddBrewLog() {
     };
 
     return (
-        <div className="w-full max-w-3/4 mx-auto p-4 md:p-8 flex flex-col md:flex-row gap-4 lg:gap-24">
+       <>
+           <title>Add new brew log page</title>
+           <div className="w-full max-w-3/4 mx-auto p-4 md:p-8 flex flex-col md:flex-row gap-4 lg:gap-24">
 
-            <div className="w-full md:w-2/3 flex flex-col items-center md:items-start">
+               <div className="w-full md:w-2/3 flex flex-col items-center md:items-start" tabIndex="-1" role="dialog" aria-modal="true">
 
-                <h1 className="text-3xl font-bold text-primary mb-2">Create Brew Log</h1>
-                <p className="text-muted-foreground italic mb-4 text-center md:text-left">
-                    Document your brewing process and sensory experience.
-                </p>
+                   <h1 className="font-bold text-primary mb-2">Create Brew Log</h1>
+                   <p className="text-muted-foreground italic mb-4 text-center md:text-left">
+                       Document your brewing process and sensory experience.
+                   </p>
 
-                <div className="bg-forum w-full max-w-2xl rounded-none border border-border p-8 mb-10 mt-10 shadow-sm">
-                    <form onSubmit={handleSubmit} className="w-full space-y-10" noValidate>
+                   <div className="bg-forum w-full max-w-2xl rounded-none border border-border p-8 mb-10 mt-10 shadow-sm">
+                       <form onSubmit={handleSubmit} className="w-full space-y-10" noValidate>
 
-                        <div className="space-y-4">
-                            <h2 className="text-xl font-semibold text-primary pb-2">
-                                Coffee Identity
-                            </h2>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                           <div className="space-y-4">
+                               <h2 className="text-[24px] font-semibold text-primary pb-2">
+                                   Coffee Identity
+                               </h2>
+                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
-                                <div className="w-full space-y-1.5">
-                                    <Label htmlFor="title">Title</Label>
-                                    <Input
-                                        id="title"
-                                        name="title"
-                                        value={formData.title}
-                                        onChange={handleChange}
-                                        onBlur={handleBlur}
-                                        placeholder="e.g. Morning Ethiopia"
-                                        className={inputStyle}
-                                        maxLength={100}
-                                    />
-                                    {showErrorMessage("title")}
-                                </div>
+                                   <div className="w-full space-y-1.5">
+                                       <Label htmlFor="title" className="text-[16px]">Title</Label>
+                                       <Input
+                                           id="title"
+                                           name="title"
+                                           value={formData.title}
+                                           onChange={handleChange}
+                                           onBlur={handleBlur}
+                                           placeholder="e.g. Morning Ethiopia"
+                                           className={inputStyle}
+                                           maxLength={100}
+                                       />
+                                       {showErrorMessage("title")}
+                                   </div>
 
-                                <div className="w-full space-y-1.5">
-                                    <Label htmlFor="method_name">Method Name</Label>
-                                    <Input
-                                        id="method_name"
-                                        name="method_name"
-                                        value={formData.method_name}
-                                        onChange={handleChange}
-                                        onBlur={handleBlur}
-                                        placeholder="e.g. V60, AeroPress"
-                                        className={inputStyle}
-                                    />
-                                    {showErrorMessage("method_name")}
-                                </div>
-                            </div>
-                        </div>
+                                   <div className="w-full space-y-1.5">
+                                       <Label htmlFor="method name" className="text-[16px]">Method Name</Label>
+                                       <Input
+                                           id="method name"
+                                           name="method_name"
+                                           value={formData.method_name}
+                                           onChange={handleChange}
+                                           onBlur={handleBlur}
+                                           placeholder="e.g. V60, AeroPress"
+                                           className={inputStyle}
+                                       />
+                                       {showErrorMessage("method_name")}
+                                   </div>
+                               </div>
+                           </div>
 
-                        <div className="space-y-4">
-                            <h2 className="text-xl font-semibold text-primary pb-2">
-                                Technique & Yield
-                            </h2>
+                           <div className="space-y-4">
+                               <h2 className="text-xl font-semibold text-primary pb-2">
+                                   Technique & Yield
+                               </h2>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                <div className="space-y-1.5">
-                                    <Label htmlFor="temperature">Temperature (°C)</Label>
-                                    <Input
-                                        id="temperature"
-                                        name="temperature"
-                                        type="number"
-                                        step="0.1"
-                                        value={formData.temperature}
-                                        onChange={handleChange}
-                                        placeholder="93.5"
-                                        className={inputStyle}
-                                    />
-                                </div>
+                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                   <div className="space-y-1.5">
+                                       <Label htmlFor="temperature" className="text-[16px]">Temperature (°C)</Label>
+                                       <Input
+                                           id="temperature"
+                                           name="temperature"
+                                           type="number"
+                                           step="0.1"
+                                           value={formData.temperature}
+                                           onChange={handleChange}
+                                           placeholder="93.5"
+                                           className={inputStyle}
+                                       />
+                                   </div>
 
-                                <div className="space-y-1.5">
-                                    <Label htmlFor="grind_size">Grind Size</Label>
-                                    <Input
-                                        id="grind_size"
-                                        name="grind_size"
-                                        value={formData.grind_size}
-                                        onChange={handleChange}
-                                        onBlur={handleBlur}
-                                        placeholder="Medium-Fine"
-                                        className={inputStyle}
-                                        maxLength={50}
-                                    />
-                                    {showErrorMessage("grind_size")}
-                                </div>
+                                   <div className="space-y-1.5">
+                                       <Label htmlFor="grind size" className="text-[16px]">Grind Size</Label>
+                                       <Input
+                                           id="grind size"
+                                           name="grind_size"
+                                           value={formData.grind_size}
+                                           onChange={handleChange}
+                                           onBlur={handleBlur}
+                                           placeholder="Medium-Fine"
+                                           className={inputStyle}
+                                           maxLength={50}
+                                       />
+                                       {showErrorMessage("grind_size")}
+                                   </div>
 
-                                <div className="space-y-1.5">
-                                    <Label htmlFor="dose">Dose (g)</Label>
-                                    <Input
-                                        id="dose"
-                                        name="dose"
-                                        type="number"
-                                        step="0.1"
-                                        value={formData.dose}
-                                        onChange={handleChange}
-                                        onBlur={handleBlur}
-                                        placeholder="18.0"
-                                        className={inputStyle}
-                                    />
-                                    {showErrorMessage("dose")}
-                                </div>
+                                   <div className="space-y-1.5">
+                                       <Label htmlFor="dose" className="text-[16px]">Dose (g)</Label>
+                                       <Input
+                                           id="dose"
+                                           name="dose"
+                                           type="number"
+                                           step="0.1"
+                                           value={formData.dose}
+                                           onChange={handleChange}
+                                           onBlur={handleBlur}
+                                           placeholder="18.0"
+                                           className={inputStyle}
+                                       />
+                                       {showErrorMessage("dose")}
+                                   </div>
 
-                                <div className="space-y-1.5">
-                                    <Label htmlFor="water_grams">Water (g)</Label>
-                                    <Input
-                                        id="water_grams"
-                                        name="water_grams"
-                                        type="number"
-                                        step="0.1"
-                                        value={formData.water_grams}
-                                        onChange={handleChange}
-                                        onBlur={handleBlur}
-                                        placeholder="250.0"
-                                        className={inputStyle}
-                                    />
-                                    {showErrorMessage("water_grams")}
-                                </div>
-                            </div>
-                        </div>
+                                   <div className="space-y-1.5">
+                                       <Label htmlFor="water grams" className="text-[16px]">Water (g)</Label>
+                                       <Input
+                                           id="water grams"
+                                           name="water_grams"
+                                           type="number"
+                                           step="0.1"
+                                           value={formData.water_grams}
+                                           onChange={handleChange}
+                                           onBlur={handleBlur}
+                                           placeholder="250.0"
+                                           className={inputStyle}
+                                       />
+                                       {showErrorMessage("water_grams")}
+                                   </div>
+                               </div>
+                           </div>
 
-                        <div className="space-y-4">
-                            <h2 className="text-xl font-semibold text-primary pb-2">
-                                Sensory Evaluation
-                            </h2>
+                           <div className="space-y-4">
+                               <h2 className="text-xl font-semibold text-primary pb-2">
+                                   Sensory Evaluation
+                               </h2>
 
-                            <div className="space-y-4 pt-2">
-                                <div className="flex justify-between items-center">
-                                    <Label>Taste Rating</Label>
-                                    <span className="text-primary font-bold">{formData.taste_rating}</span>
-                                </div>
-                                <Slider
-                                    min={-5.0}
-                                    max={5.0}
-                                    step={0.1}
-                                    value={[formData.taste_rating]}
-                                    onValueChange={(val) => setFormData(prev => ({ ...prev, taste_rating: val[0] }))}
-                                    className="py-4"
-                                />
-                                <div className="flex justify-between text-xs text-muted-foreground">
-                                    <span>Too Sour/Under-extracted</span>
-                                    <span>Balanced</span>
-                                    <span>Too Bitter/Over-extracted</span>
-                                </div>
-                            </div>
+                               <div className="space-y-4 pt-2">
+                                   <div className="flex justify-between items-center">
+                                       <Label className="text-[16px]">Taste Rating</Label>
+                                       <span className="text-primary font-bold">{formData.taste_rating}</span>
+                                   </div>
+                                   <Slider
+                                       min={-5.0}
+                                       max={5.0}
+                                       step={0.1}
+                                       value={[formData.taste_rating]}
+                                       onValueChange={(val) => setFormData(prev => ({ ...prev, taste_rating: val[0] }))}
+                                       className="py-4"
+                                   />
+                                   <div className="flex justify-between text-xs text-muted-foreground">
+                                       <span>Too Sour/Under-extracted</span>
+                                       <span>Balanced</span>
+                                       <span>Too Bitter/Over-extracted</span>
+                                   </div>
+                               </div>
 
-                            <div className="space-y-1.5 pt-4  border-b border-border pb-8">
-                                <Label htmlFor="testing_notes">Testing Notes</Label>
-                                <Textarea
-                                    id="testing_notes"
-                                    name="testing_notes"
-                                    value={formData.testing_notes}
-                                    onChange={handleChange}
-                                    onBlur={handleBlur}
-                                    placeholder="Jasmine aroma, bright acidity, clean finish..."
-                                    className="bg-transparent border-primary border-2 resize-none h-24 mt-2"
-                                />
-                            </div>
-                        </div>
+                               <div className="space-y-1.5 pt-4  border-b border-border pb-8">
+                                   <Label htmlFor="testing notes" className="text-[16px]">Testing Notes</Label>
+                                   <Textarea
+                                       id="testing notes"
+                                       className="text-[16px]"
+                                       name="testing_notes"
+                                       value={formData.testing_notes}
+                                       onChange={handleChange}
+                                       onBlur={handleBlur}
+                                       placeholder="Jasmine aroma, bright acidity, clean finish..."
+                                       className="bg-transparent border-primary border-2 resize-none h-24 mt-2"
+                                   />
+                               </div>
+                           </div>
 
-                        <Button type="submit" className="w-full flex gap-2 mt-8" disabled={isLoading}>
-                            {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
-                            {isLoading ? "Saving Log..." : "Save Brew Log"}
-                        </Button>
+                           <Button type="submit" className="w-full flex gap-2 mt-8 text-[16px]" disabled={isLoading}>
+                               {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
+                               {isLoading ? "Saving Log..." : "Save Brew Log"}
+                           </Button>
 
-                    </form>
-                </div>
-            </div>
+                       </form>
+                   </div>
+               </div>
 
-            <div className="hidden md:block md:w-1/3 mt-[125px]">
-                <NewsCard className="mb-10" imageUrl="src\assets\V60.jpg" title={"BREW TIP"} description={NewsDescription}/>
-            </div>
+               <div className="hidden md:block md:w-1/3 mt-[125px]">
+                   <NewsCard className="mb-10" imageUrl="src\assets\V60.jpg" title={"BREW TIP"} description={NewsDescription}/>
+               </div>
 
-        </div>
+           </div>
+       </>
     );
 }

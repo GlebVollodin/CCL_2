@@ -143,6 +143,63 @@ export const deleteUser = async (id) => {
 };
 
 
+// Methods
+export const allMethodsBrewing = async () => {
+    const response = await apiFetch(`${API_URL}/methods`, {
+        method: "GET",
+        headers: {
+            contentType: "application/json",
+            authorization: `Bearer ${localStorage.getItem("token")}`,
+        }
+    })
+
+    console.log(response);
+
+    return handleResponse(response);
+}
+
+export const MethodBrewing = async (id) => {
+    const response = await apiFetch(`${API_URL}/methods/${id}`, {
+        method: "GET",
+        headers: {
+            contentType: "application/json",
+            authorization: `Bearer ${localStorage.getItem("token")}`,
+        }
+    })
+
+    console.log(response);
+
+    return handleResponse(response);
+}
+
+export const MethodsDescription = async () => {
+    const response = await apiFetch(`${API_URL}/methods/descriptions`, {
+        method: "GET",
+        headers: {
+            contentType: "application/json",
+            authorization: `Bearer ${localStorage.getItem("token")}`,
+        }
+    })
+
+    console.log(response);
+
+    return handleResponse(response);
+}
+
+export const MethodDescription = async (id) => {
+    const response = await apiFetch(`${API_URL}/methods/descriptions/${id}`, {
+        method: "GET",
+        headers: {
+            contentType: "application/json",
+            authorization: `Bearer ${localStorage.getItem("token")}`,
+        }
+    })
+
+    console.log(response);
+
+    return handleResponse(response);
+}
+
 // Brewing logs
 export const addNewBrewLog = async (data) => {
 

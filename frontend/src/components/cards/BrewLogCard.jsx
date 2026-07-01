@@ -82,7 +82,7 @@ export default function CardBrewLog({ id, createdAt, title, methodTitle, brewRat
                         className="ml-2 p-2 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-md transition-colors shrink-0"
                         title="Delete brew log"
                     >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-6 w-6" />
                     </button>
 
                 </CardContent>

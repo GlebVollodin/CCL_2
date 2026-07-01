@@ -17,7 +17,7 @@ const findUserByEmail = ({ email }) => new Promise((resolve, reject) => {
 });
 
 
-const addUser = ({ name, nick_name, email, password_hash, role, avatar }) => new Promise ((resolve, reject) => {
+const addUser = ({ name, nick_name, email, password_hash, role='user', avatar }) => new Promise ((resolve, reject) => {
 
     const addQuery = 'INSERT INTO users (name, nick_name, email, password_hash, role, avatar) VALUES (?, ?, ?, ?, ?, ?)'
     const addValues = [name, nick_name, email, password_hash, role, avatar];

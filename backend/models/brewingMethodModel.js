@@ -5,33 +5,17 @@ const addBrewingMethod = ({
                               created_by_user_id,
                               method_name,
                               brewing_type,
-                              temperature,
-                              grind_size,
-                              dose,
-                              water_grams,
-                              description,
-                              ritual_steps,
-                              image
+                              method_description,
+                              method_characteristics
                           }) => new Promise((resolve, reject) => {
 
-    const calculatedRatio = parseFloat((water_grams / dose).toFixed(1));
-
-    const brew_ratio = `1:${calculatedRatio}`;
-
-    const createQuery = 'INSERT INTO methods (created_by_user_id, method_name, brewing_type, temperature, grind_size, dose, water_grams, description, ritual_steps, image, brew_ratio) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
-
+    const createQuery = 'INSERT INTO methods (created_by_user_id, method_name, brewing_type, method_description, method_characteristics) VALUES (?, ?, ?, ?, ?)';
     const values = [
         created_by_user_id,
         method_name,
         brewing_type,
-        temperature,
-        grind_size,
-        dose,
-        water_grams,
-        description,
-        JSON.stringify(ritual_steps),
-        image,
-        brew_ratio
+        method_description,
+        method_characteristics
     ];
 
     db.query(createQuery, values, (err, result) => {
@@ -52,11 +36,11 @@ const addBrewingMethod = ({
     });
 });
 
-const getAllMethods = () => new Promise((resolve, reject) => {
+const getAllMethods = ({ created_by_user_id }) => new Promise((resolve, reject) => {
 
-    const selectQuery = 'select * from methods';
+    const selectQuery = 'select * from methods where is_default = true or created_by_user_id = ?';
 
-    db.query(selectQuery, (err, res) => {
+    db.query(selectQuery, [created_by_user_id], (err, res) => {
         if (err) {
             reject(err);
         }
@@ -69,10 +53,10 @@ const getAllMethods = () => new Promise((resolve, reject) => {
     });
 })
 
-const getMethodById = ({ id, created_by_user_id }) => new Promise((resolve, reject) => {
-    const selectQuery = 'SELECT * FROM methods where id = ? AND created_by_user_id = ?';
+const getMethodById = ({ id }) => new Promise((resolve, reject) => {
+    const selectQuery = 'SELECT * FROM methods where id = ?'
 
-    db.query(selectQuery, [id, created_by_user_id], (err, res) => {
+    db.query(selectQuery, [id], (err, res) => {
         if (err) {
             reject(err);
         }

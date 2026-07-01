@@ -15,7 +15,7 @@ import path from 'path';
 
 
 const addUserController = async (req, res, next) => {
-    const {name, nick_name, email, password_hash, role, avatar} = req.body;
+    const {name, nick_name, email, password_hash, role='user', avatar} = req.body;
 
     const errors = []
 

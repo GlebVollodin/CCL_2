@@ -53,7 +53,7 @@ export default function TopNavBar() {
         <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-sm">
             <div className="mx-auto flex h-16 items-center justify-between max-sm:px-5 sm:px-10 lg:px-24">
 
-                <Link to="/" className="flex items-center space-x-2 outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
+                <Link to="/"     className="flex items-center space-x-2 outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
                     <Coffee className="h-11 w-11 text-primary" />
                     <span id={"authLogo"} className="text-xl tracking-tight text-primary font-sans">
                         Ether Coffee

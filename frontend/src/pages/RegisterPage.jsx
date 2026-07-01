@@ -90,97 +90,104 @@ export default function RegisterPage() {
     };
 
     return (
-        <div className="w-full max-w-md rounded-none border border-border bg-forum p-8 mb-10 mt-10 shadow-sm">
+        <>
+            <title>Registration page</title>
+            <div className="w-full max-w-md rounded-none border border-border bg-forum p-8 mb-10 mt-10 shadow-sm" tabIndex="-1" role="dialog" aria-modal="true">
+                <h1 className="mb-6 text-center text-2xl text-primary-headline">
+                    Join our community
+                </h1>
 
-            <h1 className="mb-6 text-center text-2xl text-primary-headline">
-                Join our community
-            </h1>
+                <form className="flex flex-col gap-4 w-full" onSubmit={handleRegister}>
 
-            <form className="flex flex-col gap-4 w-full" onSubmit={handleRegister}>
+                    <div className="space-y-1.5 w-full">
+                        <Label htmlFor="name" className="text-muted-foreground text-[16px]">Name</Label>
+                        <Input
+                            id="name"
+                            className="text-[16px]"
+                            type="text"
+                            placeholder="John Doe"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            onBlur={() => setTouchedName(true)}
+                        />
+                        {showError(nameError, touchedName)}
+                    </div>
 
-                <div className="space-y-1.5 w-full">
-                    <Label htmlFor="name" className="text-muted-foreground">Name</Label>
-                    <Input
-                        id="name"
-                        type="text"
-                        placeholder="John Doe"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        onBlur={() => setTouchedName(true)}
-                    />
-                    {showError(nameError, touchedName)}
-                </div>
+                    <div className="space-y-1.5 w-full">
+                        <Label htmlFor="nickname" className="text-muted-foreground text-[16px]">Nickname (optional)</Label>
+                        <Input
+                            id="nickname"
+                            className="text-[16px]"
+                            type="text"
+                            placeholder="coffee_lover"
+                            value={nickname}
+                            onChange={(e) => setNickname(e.target.value)}
+                            onBlur={() => setTouchedNickname(true)}
+                        />
+                        {showError(true, touchedNickname)}
+                    </div>
 
-                <div className="space-y-1.5 w-full">
-                    <Label htmlFor="nickname" className="text-muted-foreground">Nickname (optional)</Label>
-                    <Input
-                        id="nickname"
-                        type="text"
-                        placeholder="coffee_lover"
-                        value={nickname}
-                        onChange={(e) => setNickname(e.target.value)}
-                        onBlur={() => setTouchedNickname(true)}
-                    />
-                    {showError(true, touchedNickname)}
-                </div>
+                    <div className="space-y-1.5 w-full">
+                        <Label htmlFor="email" className="text-muted-foreground text-[16px]">Email address</Label>
+                        <Input
+                            id="email"
+                            className="text-[16px]"
+                            type="email"
+                            placeholder="barista@ether.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            onBlur={() => setTouchedEmail(true)}
+                        />
+                        {showError(emailError, touchedEmail)}
+                    </div>
 
-                <div className="space-y-1.5 w-full">
-                    <Label htmlFor="email" className="text-muted-foreground">Email address</Label>
-                    <Input
-                        id="email"
-                        type="email"
-                        placeholder="barista@ether.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        onBlur={() => setTouchedEmail(true)}
-                    />
-                    {showError(emailError, touchedEmail)}
-                </div>
+                    <div className="space-y-1.5 w-full">
+                        <Label htmlFor="password" className="text-muted-foreground text-[16px]">Password</Label>
+                        <Input
+                            id="password"
+                            className="text-[16px]"
+                            type="password"
+                            placeholder="••••••••"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            onBlur={() => setTouchedPassword(true)}
+                        />
+                        {showError(passwordError, touchedPassword)}
+                    </div>
 
-                <div className="space-y-1.5 w-full">
-                    <Label htmlFor="password" className="text-muted-foreground">Password</Label>
-                    <Input
-                        id="password"
-                        type="password"
-                        placeholder="••••••••"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        onBlur={() => setTouchedPassword(true)}
-                    />
-                    {showError(passwordError, touchedPassword)}
-                </div>
+                    <div className="space-y-1.5 w-full">
+                        <Label htmlFor="confirmPassword" className="text-muted-foreground text-[16px]">Confirm Password</Label>
+                        <Input
+                            id="confirmPassword"
+                            className="text-[16px]"
+                            type="password"
+                            placeholder="••••••••"
+                            value={confirmPassword}
+                            onChange={(e) => setConfirmPassword(e.target.value)}
+                            onBlur={() => setTouchedConfirmPassword(true)}
+                        />
+                        {showError(confirmPasswordError, touchedConfirmPassword)}
+                    </div>
 
-                <div className="space-y-1.5 w-full">
-                    <Label htmlFor="confirmPassword" className="text-muted-foreground">Confirm Password</Label>
-                    <Input
-                        id="confirmPassword"
-                        type="password"
-                        placeholder="••••••••"
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        onBlur={() => setTouchedConfirmPassword(true)}
-                    />
-                    {showError(confirmPasswordError, touchedConfirmPassword)}
-                </div>
+                    <Button
+                        type="submit"
+                        variant="default"
+                        className="mt-4 w-full flex items-center justify-center gap-2"
+                        disabled={Submitted || inputErrors}
+                    >
+                        {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
+                        {isLoading ? "Loading..." : "CREATE ACCOUNT"}
+                    </Button>
 
-                <Button
-                    type="submit"
-                    variant="default"
-                    className="mt-4 w-full flex items-center justify-center gap-2"
-                    disabled={Submitted || inputErrors}
-                >
-                    {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
-                    {isLoading ? "Loading..." : "CREATE ACCOUNT"}
-                </Button>
-
-                <span className="mt-4 flex flex-col items-center text-sm text-muted-foreground">
+                    <span className="mt-4 flex flex-col items-center text-sm text-muted-foreground">
                   Already have an account?
                   <Button asChild variant="link" className="p-0 h-auto font-semibold text-primary hover:text-primary/70 transition-colors">
                     <Link to="/login">Sign in</Link>
                   </Button>
                 </span>
 
-            </form>
-        </div>
+                </form>
+            </div>
+        </>
     );
 }

@@ -90,145 +90,138 @@ export default function UserSettings() {
         }
     }
 
-    const inputStyle = "bg-transparent placeholder:opacity-70 border-primary border-0 border-b-2 rounded-none shadow-none transition-all focus-visible:border-2 focus-visible:rounded-md focus-visible:ring-0";
+    const inputStyle = "text-[16px] bg-transparent placeholder:opacity-70 border-primary border-0 border-b-2 rounded-none shadow-none transition-all focus-visible:border-2 focus-visible:rounded-md focus-visible:ring-0";
 
     return (
-        // Збільшили max-w-4xl до max-w-7xl, щоб дати простір для правої колонки
-        <div className="w-full max-w-7xl mx-auto p-4 md:p-8 space-y-10">
+        <>
+            <title>Profile page</title>
+            <div className="w-full max-w-7xl mx-auto p-4 md:p-8 space-y-10">
+                <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-start">
+                    <div className="w-full lg:w-2/3 max-w-4xl mx-auto lg:mx-0 space-y-10" tabIndex="-1" role="dialog" aria-modal="true">
+                        <div className="flex flex-col items-start space-y-2">
+                            <h1 className="text-3xl md:text-4xl font-bold text-primary leading-tight">
+                                Settings
+                            </h1>
+                            <span className="text-muted-foreground italic">
+                                Manage your profile details and account preferences.
+                            </span>
+                        </div>
+                        <div className="bg-card border border-border p-6 md:p-8 shadow-sm">
+                            <h2 className="text-xl font-semibold text-primary pb-2 mb-6">
+                                Edit Profile
+                            </h2>
 
-            <div className="flex flex-col items-start space-y-2 border-b border-border pb-6">
-                <h1 className="text-3xl md:text-4xl font-bold text-primary leading-tight">
-                    Settings
-                </h1>
-                <span className="text-muted-foreground italic">
-                    Manage your profile details and account preferences.
-                </span>
-            </div>
+                            <form onSubmit={handleSave} className="space-y-8">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                    <div className="space-y-1.5 w-full">
+                                        <Label htmlFor="name" className="text-[16px]">Full Name</Label>
+                                        <Input
+                                            id="name"
+                                            name="name"
+                                            value={formData.name}
+                                            onChange={handleChange}
+                                            placeholder="John Doe"
+                                            className={inputStyle}
+                                        />
+                                    </div>
 
-            {/* ГОЛОВНИЙ ГРІД: Розділяє екран на Ліво і Право */}
-            <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-start">
+                                    <div className="space-y-1.5 w-full">
+                                        <Label htmlFor="nickname" className="text-[16px]">Nickname</Label>
+                                        <Input
+                                            id="nickname"
+                                            name="nickname"
+                                            value={formData.nickname}
+                                            onChange={handleChange}
+                                            placeholder="coffee_lover"
+                                            className={inputStyle}
+                                        />
+                                    </div>
 
-                {/* ЛІВА ЧАСТИНА: Форми (mx-auto центрує на мобілках, lg:mx-0 притискає вліво на ПК) */}
-                <div className="w-full lg:w-2/3 max-w-4xl mx-auto lg:mx-0 space-y-10">
-
-                    {/* Контейнер 1: Edit Profile */}
-                    <div className="bg-card border border-border p-6 md:p-8 shadow-sm">
-                        <h2 className="text-xl font-semibold text-primary border-b border-border pb-2 mb-6">
-                            Edit Profile
-                        </h2>
-
-                        <form onSubmit={handleSave} className="space-y-8">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                <div className="space-y-1.5 w-full">
-                                    <Label htmlFor="name">Full Name</Label>
-                                    <Input
-                                        id="name"
-                                        name="name"
-                                        value={formData.name}
-                                        onChange={handleChange}
-                                        placeholder="John Doe"
-                                        className={inputStyle}
-                                    />
+                                    <div className="space-y-1.5 w-full md:col-span-2">
+                                        <Label htmlFor="email" className="text-[16px]">Email Address</Label>
+                                        <Input
+                                            id="email"
+                                            type="email"
+                                            name="email"
+                                            value={formData.email}
+                                            onChange={handleChange}
+                                            placeholder="john.doe@ether.com"
+                                            className={inputStyle}
+                                        />
+                                    </div>
                                 </div>
 
-                                <div className="space-y-1.5 w-full">
-                                    <Label htmlFor="nickname">Nickname</Label>
-                                    <Input
-                                        id="nickname"
-                                        name="nickname"
-                                        value={formData.nickname}
-                                        onChange={handleChange}
-                                        placeholder="coffee_lover"
-                                        className={inputStyle}
-                                    />
+                                <div className="flex flex-col sm:flex-row items-center gap-4 pt-4">
+                                    <Button
+                                        type="submit"
+                                        variant="default"
+                                        className="w-full sm:w-auto min-w-[240px]"
+                                        disabled={isLoading}
+                                    >
+                                        {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                                        {isLoading ? "Saving..." : "Save changes"}
+                                    </Button>
+
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        onClick={handleCancel}
+                                        disabled={isLoading}
+                                        className="w-full sm:w-auto min-w-[240px] border-primary text-primary hover:bg-primary/10"
+                                    >
+                                        Cancel
+                                    </Button>
                                 </div>
+                            </form>
+                        </div>
 
-                                <div className="space-y-1.5 w-full md:col-span-2">
-                                    <Label htmlFor="email">Email Address</Label>
-                                    <Input
-                                        id="email"
-                                        type="email"
-                                        name="email"
-                                        value={formData.email}
-                                        onChange={handleChange}
-                                        placeholder="john.doe@ether.com"
-                                        className={inputStyle}
-                                    />
-                                </div>
-                            </div>
+                        <div className="bg-card border border-border p-6 md:p-8 shadow-sm">
+                            <h2 className="text-xl font-semibold text-primary pb-2 mb-6">
+                                Account Details
+                            </h2>
 
-                            <div className="flex flex-col sm:flex-row items-center gap-4 pt-4">
-                                <Button
-                                    type="submit"
-                                    variant="default"
-                                    className="w-full sm:w-auto min-w-[140px]"
-                                    disabled={isLoading}
-                                >
-                                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                                    {isLoading ? "Saving..." : "Save changes"}
-                                </Button>
-
-                                <Button
-                                    type="button"
-                                    variant="outline"
-                                    onClick={handleCancel}
-                                    disabled={isLoading}
-                                    className="w-full sm:w-auto min-w-[140px] border-primary text-primary hover:bg-primary/10"
-                                >
-                                    Cancel
-                                </Button>
-                            </div>
-                        </form>
-                    </div>
-
-                    {/* Контейнер 2: Account Details */}
-                    <div className="bg-card border border-border p-6 md:p-8 shadow-sm">
-                        <h2 className="text-xl font-semibold text-primary border-b border-border pb-2 mb-6">
-                            Account Details
-                        </h2>
-
-                        <div className="flex flex-column md:flex-row justify-between items-start md:items-center gap-6 mb-8">
-                            <div className="space-y-4">
-                                <div className="flex flex-col items-start gap-1">
-                                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">User Role</span>
-                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-sm font-semibold text-foreground border border-border/50">
+                            <div className="flex flex-column md:flex-row justify-between items-start md:items-center gap-6 mb-8">
+                                <div className="space-y-4">
+                                    <div className="flex flex-col items-start gap-1">
+                                        <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">User Role</span>
+                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-sm font-semibold text-foreground border border-border/50">
                                         <Shield className="h-4 w-4 text-primary" />
-                                        {MOCK_USER_DATA.role}
+                                            {MOCK_USER_DATA.role}
                                     </span>
-                                </div>
+                                    </div>
 
-                                <div className="flex flex-col items-start gap-1">
-                                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Member Since</span>
-                                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
+                                    <div className="flex flex-col items-start gap-1">
+                                        <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Member Since</span>
+                                        <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
                                         <Calendar className="h-4 w-4 text-muted-foreground" />
-                                        {formattedDate}
+                                            {formattedDate}
                                     </span>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div className="w-full md:w-auto bg-destructive/10 p-4 border border-destructive/20 rounded-none flex flex-col items-start md:items-end gap-3">
-                                <span className="text-sm text-destructive font-medium">Danger Zone</span>
-                                <Button
-                                    type="button"
-                                    variant="default"
-                                    onClick={handleSoftDelete}
-                                    className="w-full sm:w-auto bg-destructive hover:bg-destructive/90 text-destructive-foreground flex items-center gap-2"
-                                >
-                                    <UserX className="h-4 w-4" />
-                                    Delete User
-                                </Button>
+                                <div className="w-full md:w-auto bg-destructive/10 p-4 border border-destructive/20 rounded-none flex flex-col items-start md:items-end gap-3 text-center">
+                                    <span className="text-sm text-destructive font-medium">Danger Zone</span>
+                                    <Button
+                                        type="button"
+                                        variant="default"
+                                        onClick={handleSoftDelete}
+                                        className="w-full min-w-[240px] sm:w-auto bg-destructive hover:bg-destructive/90 text-destructive-foreground flex items-center gap-2"
+                                    >
+                                        <UserX className="h-4 w-4" />
+                                        Delete User
+                                    </Button>
+                                </div>
                             </div>
                         </div>
+
+                    </div>
+
+                    <div className="hidden lg:block w-full lg:w-1/3">
+                        {/* <NewsCard className="mb-10" /> */}
                     </div>
 
                 </div>
-
-                {/* ПРАВА ЧАСТИНА: Порожнє місце під NewsCard (ховається на мобілках) */}
-                <div className="hidden lg:block w-full lg:w-1/3">
-                    {/* <NewsCard className="mb-10" /> */}
-                </div>
-
             </div>
-        </div>
+        </>
     );
 }

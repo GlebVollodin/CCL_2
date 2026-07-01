@@ -28,7 +28,7 @@ export default function Footer() {
                         <Link
                             key={link.name}
                             to={link.path}
-                            className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm px-1 py-0.5"
+                            className="text-lg font-medium text-muted-foreground transition-colors hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm px-1 py-0.5"
                         >
                             {link.name}
                         </Link>

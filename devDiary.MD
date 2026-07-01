@@ -183,6 +183,19 @@ https://ecampus.ustp.at/pluginfile.php/1324799/mod_resource/content/3/CCL2_Infor
 
 ---
 
+Your final submission is due July 3rd at 23:59. It must include:
+• Complete source code (zip + GitLab repository link with final commit).
+• Dev Diary (DevDiary.md in your repository root — see template below).
+• Project documentation: concept, architecture, user interaction considerations, hosting
+setup, code documentation.
+• Hosted and working app on Campus Cloud (fhstp.cc).
+• Accessibility Statement in your GitLab documentation.
+• WCAG-EM Report PDF uploaded to eCampus.
+Warning: Whatever state your app is in on July 3rd is what gets graded. Be careful with last-
+minute changes.
+
+---
+
 ## 🧠 Part 2: Final Personal Reflection
 
 > Answer each question below in your own words. There is no minimum length, but your answers should be genuine and specific to your experience. Reflecting should go deep into your personal learning journey, not just surface-level observations. Be honest about both successes and struggles. This is the most important part of your CCL.
@@ -224,3 +237,4 @@ Explonation. And thinking people can devour me, thats interept me to focusing on
 
 ### 🚀 Looking back to the start of the semester: Did you think you'd be able to build the app you delivered? Why or why not?
 
+Put Micheal as a member of project

@@ -5,7 +5,8 @@ import {
     createBrewingMethodController,
     getAllBrewingMethodsController,
     getBrewingMethodByIdController,
-    deleteBrewingMethodController
+    deleteBrewingMethodController,
+    createDescriptionMethodController, getAllDescriptionMethodsController, getDescriptionMethodByIdController
 } from '../controllers/brewingMethodController.js';
 const methodRouter = Router();
 
@@ -14,9 +15,15 @@ const methodRouter = Router();
  */
 
 methodRouter.use(authVerificationJWT);
+// Returns methods with description
+methodRouter.get('/descriptions', isAdmin, getAllDescriptionMethodsController);
+methodRouter.post('/add-description', isAdmin, createDescriptionMethodController);
+methodRouter.get('/descriptions/:id', getDescriptionMethodByIdController);
+
 methodRouter.post("/add", isAdmin, createBrewingMethodController);
 methodRouter.get("/", getAllBrewingMethodsController);
 methodRouter.get("/:id", getBrewingMethodByIdController);
 methodRouter.delete("/:id", isAdmin, deleteBrewingMethodController);
+
 
 export { methodRouter };
