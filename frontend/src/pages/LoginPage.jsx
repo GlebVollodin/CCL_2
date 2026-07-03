@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useToast } from "../context/Toast.jsx";
 
@@ -10,6 +10,8 @@ import { login } from "../service/api.js";
 import { Loader2 } from "lucide-react";
 
 export default function LoginPage() {
+    const headingRef = useRef(null);
+
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
@@ -33,8 +35,13 @@ export default function LoginPage() {
         ? password.length >= 6
             ? ""
             : "Password must be at least 6 characters."
-        : "Password is required.";
+        : "Pasword is required.";
 
+    useEffect(() => {
+        if (headingRef.current) {
+            headingRef.current.focus();
+        }
+    }, [])
 
     useEffect(() => {
         const token = localStorage.getItem("token");
@@ -81,17 +88,17 @@ export default function LoginPage() {
     return (
         <>
             <title>Login page</title>
-            <div tabIndex="-1" role="dialog" aria-modal="true">
+            <div>
                 <div className="bg-forum w-full max-w-md rounded-none border border-border p-8 mb-10 mt-10 shadow-sm">
 
-                    <h1 className="mb-1 text-center text-2xl text-primary-headline">
+                    <h1 ref={headingRef} aria-labelledby="login-forum" className="mb-1 text-center text-2xl text-primary-headline">
                         Welcome Back
                     </h1>
                     <span className="mb-10 italic flex flex-col text-center text-sm text-muted-foreground ">
-                Enter your credentials to access your roastery dashboard.
-            </span>
+                        Enter your credentials to access your roastery dashboard.
+                    </span>
 
-                    <form className="flex flex-col gap-4 w-full" onSubmit={handleLogin}>
+                    <form id="login-forum" className="flex flex-col gap-4 w-full" onSubmit={handleLogin}>
 
                         <div className="space-y-1.5 w-full">
                             <Label htmlFor="email" className="text-muted-foreground text-[16px]">Email</Label>

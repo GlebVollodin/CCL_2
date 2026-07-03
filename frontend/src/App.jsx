@@ -9,13 +9,13 @@ import BrewLogPage from "@/pages/BrewLogPage.jsx";
 import NotFoundPage from "@/pages/NotFoundPage.jsx";
 import UserSettings from "@/pages/UserPage.jsx";
 import MethodPage from "@/pages/MethodPage.jsx";
-import ProtectedRoute from "@/service/ProtectionRoute.jsx";
-function App() {
+import ProtectedRoutes from "@/service/ProtectionRoute.jsx";
 
+function App() {
   return (
     <>
       <Routes>
-        <Route element={<ProtectedRoute> <MainLayout /> </ ProtectedRoute>}>
+        <Route element={<ProtectedRoutes> <MainLayout /> </ ProtectedRoutes>}>
           <Route path="/" element={<HomePage />} />
           <Route path="/add-brew-log" element={<AddBrewLog />} />
           <Route path="/methods/:id" element={<MethodPage />} />

@@ -39,7 +39,10 @@ export default function NewsCard({className, title, description, imageUrl, pdfUr
 
                 <CardFooter className="p-0 w-full mt-auto">
                     <Button variant="outline" asChild className="w-full text-primary-foreground">
-                        <a href={pdfUrl} target="_blank" rel="noopener noreferrer">
+                        <a
+                            aria-current="page"
+                            aria-label="Guide link"
+                            href={pdfUrl} target="_blank" rel="noopener noreferrer">
                             Read Guide
                         </a>
                     </Button>

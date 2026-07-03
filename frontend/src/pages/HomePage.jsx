@@ -1,4 +1,8 @@
-import { useState, useEffect } from "react";
+import {
+    useState,
+    useEffect,
+    useRef
+} from "react";
 import { Link } from "react-router-dom";
 import {
     ArrowRight,
@@ -17,35 +21,10 @@ import {
 
 import { useToast } from "../context/Toast.jsx"
 
-const MOCK_METHODS = [
-    {
-        id: 1,
-        title: "Hario V60",
-        description: "A conical dripper with spiral ribs. Produces a clean, light-bodied cup with highlighted acidity.",
-        characteristics: ["Pour Over", "Clean cup"]
-    },
-    {
-        id: 2,
-        title: "AeroPress",
-        description: "Rapid, total immersion brewing process. Versatile, full-bodied, and perfect for experimental recipes.",
-        characteristics: ["Immersion", "Versatile"]
-    },
-    {
-        id: 3,
-        title: "Chemex",
-        description: "Hourglass-shaped flask with heavy paper filters. Delivers an incredibly clean and clear flavor profile.",
-        characteristics: ["Pour Over", "Heavy Filter"]
-    },
-    {
-        id: 4,
-        title: "French Press",
-        description: "Classic immersion brewing with a metal mesh plunger. Rich, heavy body with deep coffee oils.",
-        characteristics: ["Immersion", "Full Body"]
-    }
-];
-
+import coffeeBeans from "../assets/coffeeBeans.jpg";
 
 export default function HomePage() {
+    const headingRef = useRef(null);
     const { addToast } = useToast()
     const [nickname, setNickname] = useState("Daddy");
 
@@ -59,6 +38,7 @@ export default function HomePage() {
         "mouthfeel."
 
     useEffect(() => {
+
         const fetchLogs = async () => {
             setIsLoading(true);
             try {
@@ -105,8 +85,8 @@ export default function HomePage() {
 
     return (
         <>
-            <title>Home page</title>
-            <div className="max-w-3/4 p-4 md:p-8 space-y-16">
+            <title>Dashboard page</title>
+            <div tabIndex="-1" aria-description="Dashboard provide guide by methods of brewing and personal dairy brew log" className="max-w-3/4 p-4 md:p-8 space-y-16">
 
                 <div className="flex flex-col items-center md:items-start">
                     <h1 className="text-4xl font-bold text-primary mb-2">
@@ -125,7 +105,6 @@ export default function HomePage() {
                         {brewMethods.map((method) => (
                             <ItemCard
                                 key={method.id}
-                                icon={method.icon}
                                 id={method.id}
                                 title={method.method_name}
                                 description={method.method_description}
@@ -143,6 +122,8 @@ export default function HomePage() {
                                 Recent Brew Logs
                             </h2>
                             <Link
+                                aria-current="page"
+                                aria-label="Add new brew log"
                                 to="/add-brew-log"
                                 className="text-[16px] font-semibold text-primary hover:underline flex items-center gap-1"
                             >
@@ -178,7 +159,7 @@ export default function HomePage() {
                     </div>
 
                     <div className="w-full md:w-1/3 md:mt-[48px]">
-                        <NewsCard imageUrl="src\assets\V60_dripper.jpg" title="Morning Roast" description={newsDescription} />
+                        <NewsCard imageUrl={coffeeBeans} title="Morning Roast" description={newsDescription} />
                     </div>
 
                 </div>

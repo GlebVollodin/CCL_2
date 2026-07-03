@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import {useEffect, useRef, useState} from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useToast } from "../context/Toast.jsx";
 
 import { Input } from "@/components/ui/input";
@@ -11,7 +11,15 @@ import { Loader2 } from "lucide-react";
 import { addNewBrewLog } from "../service/api.js";
 import NewsCard from "@/components/cards/NewsCard.jsx";
 
+import v60 from "@/assets/V60.jpg"
+
 export default function AddBrewLog() {
+    const location = useLocation();
+    const [announcement, setAnnouncement] = useState('');
+    const headingRef = useRef(null);
+
+    console.log(location)
+
     const NewsDescription = "Consistency is the\n" +
         "secret to mastery."
 
@@ -40,6 +48,18 @@ export default function AddBrewLog() {
 
     const { addToast } = useToast();
     const navigate = useNavigate();
+
+    useEffect(() => {
+        const timeoutId = setTimeout(() => {
+            // location.pathname
+
+            if (headingRef.current) {
+                headingRef.current.focus();
+            }
+        }, 150);
+
+        return () => clearTimeout(timeoutId);
+    }, [])
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -117,15 +137,15 @@ export default function AddBrewLog() {
            <title>Add new brew log page</title>
            <div className="w-full max-w-3/4 mx-auto p-4 md:p-8 flex flex-col md:flex-row gap-4 lg:gap-24">
 
-               <div className="w-full md:w-2/3 flex flex-col items-center md:items-start" tabIndex="-1" role="dialog" aria-modal="true">
+               <div className="w-full md:w-2/3 flex flex-col items-center md:items-start">
 
-                   <h1 className="font-bold text-primary mb-2">Create Brew Log</h1>
+                   <h1 aria-labelledby="create-brew-log" ref={headingRef} tabIndex="-1" className="font-bold text-primary mb-2 outline-none">Create Brew Log</h1>
                    <p className="text-muted-foreground italic mb-4 text-center md:text-left">
                        Document your brewing process and sensory experience.
                    </p>
 
                    <div className="bg-forum w-full max-w-2xl rounded-none border border-border p-8 mb-10 mt-10 shadow-sm">
-                       <form onSubmit={handleSubmit} className="w-full space-y-10" noValidate>
+                       <form id="create-brew-log" onSubmit={handleSubmit} className="w-full space-y-10" noValidate>
 
                            <div className="space-y-4">
                                <h2 className="text-[24px] font-semibold text-primary pb-2">
@@ -240,10 +260,11 @@ export default function AddBrewLog() {
 
                                <div className="space-y-4 pt-2">
                                    <div className="flex justify-between items-center">
-                                       <Label className="text-[16px]">Taste Rating</Label>
+                                       <Label id="taste-rating-label" className="text-[16px]">Taste Rating</Label>
                                        <span className="text-primary font-bold">{formData.taste_rating}</span>
                                    </div>
                                    <Slider
+                                       aria-labelledby="taste-rating-label"
                                        min={-5.0}
                                        max={5.0}
                                        step={0.1}
@@ -283,7 +304,7 @@ export default function AddBrewLog() {
                </div>
 
                <div className="hidden md:block md:w-1/3 mt-[125px]">
-                   <NewsCard className="mb-10" imageUrl="src\assets\V60.jpg" title={"BREW TIP"} description={NewsDescription}/>
+                   <NewsCard className="mb-10" imageUrl={v60} title={"BREW TIP"} description={NewsDescription}/>
                </div>
 
            </div>

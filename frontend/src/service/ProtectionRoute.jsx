@@ -1,6 +1,6 @@
 import { Navigate } from 'react-router-dom';
 
-export default function ProtectedRoute({ children }) {
+export default function ProtectedRoutes({ children }) {
     const token = localStorage.getItem('token');
 
     if (!token) {
@@ -17,12 +17,13 @@ export default function ProtectedRoute({ children }) {
         );
 
         const payload = JSON.parse(jsonPayload);
-        console.log(payload);
 
+        // Checking the token's expiration date (exp)
         if (!payload || (payload.exp && payload.exp * 1000 < Date.now())) {
             localStorage.removeItem('token');
             return <Navigate to="/login" replace />;
         }
+
     } catch (error) {
         localStorage.removeItem('token');
         return <Navigate to="/login" replace />;

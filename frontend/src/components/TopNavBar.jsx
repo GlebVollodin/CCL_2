@@ -43,7 +43,7 @@ export default function TopNavBar() {
     const isActive = (path) => location.pathname === path;
 
     const navLinks = [
-        { name: "Home", path: "/" },
+        { name: "Dashboard", path: "/" },
         { name: "Add Brew log", path: "/add-brew-log" }
     ];
 
@@ -53,7 +53,7 @@ export default function TopNavBar() {
         <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-sm">
             <div className="mx-auto flex h-16 items-center justify-between max-sm:px-5 sm:px-10 lg:px-24">
 
-                <Link to="/"     className="flex items-center space-x-2 outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
+                <Link to="/" aria-label="logo" className="flex items-center space-x-2 outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
                     <Coffee className="h-11 w-11 text-primary" />
                     <span id={"authLogo"} className="text-xl tracking-tight text-primary font-sans">
                         Ether Coffee
@@ -63,6 +63,8 @@ export default function TopNavBar() {
                 <nav className="hidden md:flex items-center space-x-8">
                     {navLinks.map((link) => (
                         <Link
+                            aria-current="page"
+                            aria-label={`${link.name} page`}
                             key={link.path}
                             to={link.path}
                             className={`text-lg text-primary-text font-medium transition-colors hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm px-1 py-0.5 ${
@@ -93,7 +95,8 @@ export default function TopNavBar() {
                                 </DropdownMenuLabel>
                                 <DropdownMenuSeparator className="bg-border" />
                                 <DropdownMenuItem asChild className="cursor-pointer focus:bg-secondary/50">
-                                    <Link to="/user" className="flex items-center w-full">
+                                    <Link aria-current="page" aria-label={`${userSettingPage.name} page`}
+                                          to="/user" className="flex items-center w-full">
                                         <User className="mr-2 h-4 w-4" /> Profile Settings
                                     </Link>
                                 </DropdownMenuItem>
@@ -124,6 +127,8 @@ export default function TopNavBar() {
                                 <nav className="flex flex-col space-y-4">
                                     {navLinks.map((link) => (
                                         <Link
+                                            aria-current="page"
+                                            aria-label={`${link.name} page`}
                                             key={link.path}
                                             to={link.path}
                                             className={`text-lg font-medium py-2 transition-colors hover:text-primary ${
@@ -136,6 +141,8 @@ export default function TopNavBar() {
                                         </Link>
                                     ))}
                                     <Link
+                                        aria-current="page"
+                                        aria-label={`${userSettingPage.name} page`}
                                         key={userSettingPage.path}
                                         to={userSettingPage.path}
                                         className={`text-lg font-medium py-2 transition-colors hover:text-primary ${

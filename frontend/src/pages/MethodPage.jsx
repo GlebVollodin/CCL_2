@@ -10,11 +10,30 @@ import {
 import { Button } from "@/components/ui/button.jsx";
 import ParametCard from "@/components/cards/ParametCard.jsx";
 
-import V60dripper from "../assets/V60_dripper1.png";
 import {
     MethodDescription
 } from "@/service/api.js";
 import RitualStep from "@/components/ui/RitualStep.jsx";
+
+import V60dripper from "../assets/V60_dripper1.png";
+import AeroPress from "../assets/aeroPress.png";
+import Chemex from "../assets/Chemex.png";
+import MokaPot from "../assets/MokaPot.png"
+import FrenchPress from "../assets/french-press.png";
+
+const getMethodImage = (methodName) => {
+    if (!methodName) return V60dripper;
+
+    const name = methodName.toLowerCase();
+
+    if (name.includes("v60")) return V60dripper;
+    if (name.includes("aeropress")) return AeroPress;
+    if (name.includes("chemex")) return Chemex;
+    if (name.includes("moka")) return MokaPot;
+    if (name.includes("lazy french press")) return FrenchPress;
+
+    return V60dripper;
+};
 
 export default function MethodPage() {
     const { id } = useParams();
@@ -72,13 +91,13 @@ export default function MethodPage() {
                                 </div>
 
                                 <Button asChild className="w-full sm:w-auto px-8">
-                                    <Link to="/add-brew-log">+ CREATE MY OWN RECIPE FOR THIS METHOD</Link>
+                                    <Link to="/add-brew-log">+ CREATE PERSONAL BREW LOG</Link>
                                 </Button>
                             </div>
 
                             <div className="max-h-[500px] max-w-[500px] md:w-1/2 rounded-xl overflow-hidden shadow-sm bg-muted/30">
                                 <img
-                                    src={V60dripper}
+                                    src={getMethodImage(method.method_name)}
                                     alt={`${method.method_name} method of brewing`}
                                     className="w-auto h-auto object-cover"
                                 />
@@ -95,6 +114,7 @@ export default function MethodPage() {
                                     label="Grind Size"
                                     value={method.grind_size}
                                     subValue={method.params_description?.[0]}
+                                    tabIndex="-1"
                                 />
                                 <ParametCard
                                     icon={Settings2}

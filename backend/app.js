@@ -23,11 +23,17 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const port = process.env.OWN_PORT;
 
-app.use(cors());
+app.use(cors({origins: [
+        'http://localhost:8080',
+        'https://cc252001-11322.node.ustp.cloud',
+        'https://cc252001-11322.node.fhstp.cc'
+    ]}));
 app.use(express.json());
 
 app.use(fileUpload());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+app.use(express.static(path.join(__dirname, 'dist')));
 
 app.use('/api', indexRouter);
 app.use('/api/auth', authRouter);
@@ -35,6 +41,11 @@ app.use('/api/users', userRouter);
 app.use('/api/coffee', coffeeRouter);
 app.use('/api/methods', methodRouter);
 app.use('/api/brew-logs', brewLogRouter);
+
+// Catch-all route: all reqs, which arent  API-req, direct to React
+app.get('/*splat', (req, res) => {
+    res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+});
 
 // Catch-all 404 handler for unknown routes
 app.use ((req, res, next) => {
@@ -55,7 +66,6 @@ app.use((err, req, res, next) => {
     const statusCode = err.statusCode || 500;
     const message = err.isOperational ? err.message : "Internal server error";
 
-    // ADDED: Return a standardized format { status, message }
     res.status(statusCode).json({ error: message });
 });
 

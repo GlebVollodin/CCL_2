@@ -1,4 +1,8 @@
-import { useEffect, useState } from "react";
+import {
+    useEffect,
+    useRef,
+    useState
+} from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useToast } from "../context/Toast.jsx";
 
@@ -10,6 +14,8 @@ import { Loader2 } from "lucide-react";
 import { register } from "../service/api.js";
 
 export default function RegisterPage() {
+    const headingRef = useRef(null);
+
     const [name, setName] = useState("");
     const [nickname, setNickname] = useState("");
     const [email, setEmail] = useState("");
@@ -27,6 +33,12 @@ export default function RegisterPage() {
 
     const { addToast } = useToast();
     const navigate = useNavigate();
+
+    useEffect(() => {
+        if (headingRef.current) {
+            headingRef.current.focus();
+        }
+    }, [])
 
     useEffect(() => {
         const token = localStorage.getItem("token");
@@ -92,12 +104,12 @@ export default function RegisterPage() {
     return (
         <>
             <title>Registration page</title>
-            <div className="w-full max-w-md rounded-none border border-border bg-forum p-8 mb-10 mt-10 shadow-sm" tabIndex="-1" role="dialog" aria-modal="true">
-                <h1 className="mb-6 text-center text-2xl text-primary-headline">
+            <div className="w-full max-w-md rounded-none border border-border bg-forum p-8 mb-10 mt-10 shadow-sm">
+                <h1 ref={headingRef} aria-labelledby="registration-page" className="mb-6 text-center text-2xl text-primary-headline">
                     Join our community
                 </h1>
 
-                <form className="flex flex-col gap-4 w-full" onSubmit={handleRegister}>
+                <form id="registration-page" className="flex flex-col gap-4 w-full" onSubmit={handleRegister}>
 
                     <div className="space-y-1.5 w-full">
                         <Label htmlFor="name" className="text-muted-foreground text-[16px]">Name</Label>

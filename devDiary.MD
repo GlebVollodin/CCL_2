@@ -1,13 +1,12 @@
 # 📓 DevDiary
 
-> ⚠️ **Important:** This file must be written entirely in your own words.
-> AI-generated or AI-rephrased content (ChatGPT, Grammarly AI, Copilot, etc.) is **not allowed** and will result in **0 points** for this section. No exceptions.
+# An important note regarding the use of AI in my journal.
 
+AI is used exclusively for translation and structural corrections, but primarily as a translator.
+*** Translated with www.DeepL.com/Translator (free version) ***
 ---
 
 ## ✅ Part 1: Daily Dev Diary
-
-> Write one entry for each working day of the CCL. Short entries are fine — just make them clear and personal.
 
 ---
 
@@ -90,7 +89,7 @@ TODOs:
 
 ## Day Nr. 7 – [21.06.2026]
 
-Check validation TODOs:
+✅ **Check validation TODOs**:
 1) Temperature should be number (condition number > 110 => 'Do you want make coffee or magma bevergi?)
 2) Watter grams shoud be positive number (condition number > 0 )
 3) Test rating shoud be number (condition from -5 to 5, cant be less or gross)
@@ -114,11 +113,7 @@ TODOs:
 ---
 
 ## Day Nr. 8 – [22.06.2026]
-
-Check validation TODOs:
-
 **What I worked on today:**
-- [X] 
 
 💡 **Biggest learning:**
 Using context in react tree, for inizialazing error toasts. To avoid repetitional inzializing error hadlers in each component where uses fetch Req. 
@@ -127,33 +122,31 @@ Just makes one global error handler component (toast) in project and then just u
 
 📌 **Notes for tomorrow:**
 
-
 ### pages:
-1. Авторизація та Користувач
+1. user auntotifacation
 
-   /login та /register: Тут нам знадобляться класичні форми.
+   /login та /register: 
 
-        Компоненти: Form, Input, Label, Button.
+        components: Form, Input, Label, Button.
 
-   /profile: Сторінка для управління даними (ім'я, email, завантаження аватара).
+   /profile: page where u can edit personal data(user name, email, nickname, avatar)
+        components: Avatar, Card (profile card), AlertDialog (to safe delete account `softDeleteUser`).
 
-        Компоненти: Avatar, Card (для оформлення блоку профілю), AlertDialog (для безпечного видалення акаунту softDeleteUser).
+2. Main content (Discovery)
 
-☕ 2. Головний Контент (Discovery)
+    / (Home page): main dashboard page. May feed and method lists of brewing, brew logs.
 
-    / (Home page): Твоя головна вітрина. Можливо, тут буде стрічка останніх записів або список методів заварювання.
+    /method/:id: Detailed specific method page (V60 for example). The main overload text "The Ritual" and parametrs.
 
-    /method/:id: Детальна сторінка конкретного методу (наприклад, V60). Тут буде багато тексту, інструкції "The Ritual" та параметри.
+        components: param Card, Separator.
 
-        Компоненти: Card, Badge (для тегів, наприклад, "Pour Over", "Immersion"), Separator (щоб гарно відділяти блоки тексту).
+3. Dairy brew log (Core Feature)
 
-📝 3. Кавовий Щоденник (Core Feature)
+    /add-brew-log
 
-    /add-brew-log: Найважливіша форма застосунку.
+        components: basic inputs, needs Select (dropdown to choose methods/beans), Textarea for taste notion.
 
-        Компоненти: Крім базових інпутів, знадобиться Select (випадаючий список для вибору методу/зерна) та, можливо, Textarea для нотаток про смак.
-
-    /brew-log/:id: Детальний перегляд одного збереженого запису (з усіма пропорціями, оцінками та коментарями).
+    /brew-log/:id: Detailed brew log page (temperature, grind size, method name, test reating, origin).
 
 ---
 
@@ -175,17 +168,71 @@ Just makes one global error handler component (toast) in project and then just u
 
 ---
 
-## Additional links
+## Day Nr. 10 - [27.06.2026]
 
-https://ecampus.ustp.at/pluginfile.php/1324799/mod_resource/content/3/CCL2_Information_and_Scope_2026.pdf
+### TODOs:
 
-> 🗓️ Add or remove day entries as needed to match the actual number of working days in your CCL.
+1) Database Refactoring. Succesfully split the `methods` table into `methods` and `methods_description` to 2NF (normalization).
+2) APi layout. Config `Left Join` queries to retrieve unified data (methods + recipes) in a single req.
+3) Controller implementation. Created CRUD for new description (`add`, `getAll`, `getById`)
+
+---
+
+## Day Nr. 11 - [28.06.2026]
+
+### TODOs:
+
+1) Routing conflict fix. Resolved the `404 not found` isue.
+
+**Biggest mistake/blocker:**
+Faced with routes conflict in /routes/methods.js. Express confuce methods/:id with methods/description/:id.
+Since Express handle routres step by step from top. Dynamical route like /:id "swallowed" word descriptin as id.
+
+**Solution:**
+Just put spesific routes in top.
+
+---
+
+## Day Nr. 12 - [29.06.2026]
+
+### TODOs:
+
+1) JSON validation. Fixed `invalid Json text` errors from mySql.
+2) Registretion bug. Fixed user role `NULL` assigment.
+3) Component Architecture. Abstracted the ritual timeline logic a rausable `RitualStep` component.
+- benefits: reduced code duplication and imporved readability.
+4) Data loading fix.
+- Layout fix. Fixed full-width background color issue. Max-width container restricted background colors from spaning the full vviewport width.
+- json parsing. Fixed issue where array indieces were returning characters instead of items. Backend was sending json as a string.
+
+## Day Nr. 13 - [30.06.2026]
+
+### TODOs:
+
+1) SPA screen reader Silence. Adderesed silent route translitions for screen readers.
+- react Swaps components too fast for the accebility tree to catch up.
+- Tested program focus managment (use useRef on h1 with setTimer)
+2) WCAG audit.
+- Non text content. Add alt atruibutes to images and aria labaels/ sr-only spancs to icon only buttons (like trash can)
+- use color. Ensure form errors use text messages or icons not just red borders.
+- Bypass blocks. add a visually hidden "Skip to main content" link to the top of the layout.
+
+## Day Nr. 14 - [01.07.2026]
+
+### TODOs:
+
+1) WCAG audit. 
+Todays focus shifted from pure feature developnt to a deep dive into accessibility. I conducted a rigorous WCAG compliance audit of the fronted.
+React UI dev quickly turned into a battle against how SPAs fundamentally conflict with native browser accesibilty tools.
+I abbendend per page focus trick and built a centralized route announcer component at the root of the app. it uses an invisible aria-live polite region.
+Global Shortcuts. First skip menu iplemented. For the shortuct i lerned that single character shortcuts violate WCAG because they
+interfece with screen reader nav modes. I shifted to using Alt modifiers. TO prevent the browser from opening the print menu. I created a custom useGlobalShortcuts hook tied to the window event listener.
+By capturing the keystroke and immedeiately firing event.preventDefault().
 
 ---
 
 Your final submission is due July 3rd at 23:59. It must include:
-• Complete source code (zip + GitLab repository link with final commit).
-• Dev Diary (DevDiary.md in your repository root — see template below).
+• Complete source code (zip + GitLab repository link with final commit)
 • Project documentation: concept, architecture, user interaction considerations, hosting
 setup, code documentation.
 • Hosted and working app on Campus Cloud (fhstp.cc).
@@ -196,6 +243,7 @@ minute changes.
 
 ---
 
+## Day Nr. 10 - [26.06.2026]
 ## 🧠 Part 2: Final Personal Reflection
 
 > Answer each question below in your own words. There is no minimum length, but your answers should be genuine and specific to your experience. Reflecting should go deep into your personal learning journey, not just surface-level observations. Be honest about both successes and struggles. This is the most important part of your CCL.
@@ -218,7 +266,7 @@ Prioritizing features. Means i havent finished my part of planned task (for exam
 Playing with styling to correct adjast elements in loyaout to represent own Figma draft.
 And with explonation. 
 
-I would work with that better with explonation.
+I would work with that better with explonation in eglish.
 ---
 
 ### 🔍 What did you manage to understand better during these two weeks?
@@ -237,4 +285,16 @@ Explonation. And thinking people can devour me, thats interept me to focusing on
 
 ### 🚀 Looking back to the start of the semester: Did you think you'd be able to build the app you delivered? Why or why not?
 
-Put Micheal as a member of project
+Be honestly no, since i have started from second semester, and then i should close my first needs and understand can i stay in my foots
+and i still have strugles with basic needs in general but anyway... I thnink i complite only 60% of my expectetions, since I had some programming experience prior to that.
+I graduated from college in Ukraine with an associate’s degree and worked as a manual tester for about a year at a Ukrainian company. But I hadn’t actually done any coding for almost a year and a half.
+So, since I had little actual coding experience, my skills were limited to HTML/CSS, a basic understanding of Python and JS + TS, and some use of React and Django—let alone building a complete web application architecture from scratch. I still have some difficulty abstractly grasping the full concept and anticipating
+even basic validation issues and potential design problems in database entities and their relationships.
+But if I rethink those 60% of expectations and, as I mentioned above, my experience, then overall this can be seen as a decent result—that in a short period of time I was able to build a similar application (albeit with a primitive architecture).
+And as Michael pointed out, I really lack the ability to explain things clearly, since I sometimes find it difficult to describe even my own thoughts—not just in English, but even in my native language. I hope to work on improving this a bit over the summer.
+
+
+# An important note regarding the use of AI in my journal. 
+
+AI is used exclusively for translation and structural corrections, but primarily as a translator.
+*** Translated with www.DeepL.com/Translator (free version) ***

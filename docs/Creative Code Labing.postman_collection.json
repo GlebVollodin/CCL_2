@@ -1,0 +1,1004 @@
+{
+  "info": {
+    "_postman_id": "e444cc6b-a55e-4009-8d5f-4a16831b7565",
+    "name": "Creative Code Labing",
+    "description": "# Creative Code Labing API\n\nA REST API collection for a coffee-focused application that lets users manage accounts, catalog coffee packages, define brewing methods, and keep personal brew logs. All requests run against a local development server at `http://localhost:3000`.\n\n## What this collection covers\n\n- **auth** — User onboarding and access: register a new account and log in as a regular user or admin. Authentication tokens obtained here are reused by the protected endpoints.\n- **Users** — Account management: list all users, fetch a user by ID, update a user, and delete or soft-delete users.\n- **Coffee** — Coffee package catalog: add a new coffee package, list all packages, list packages for a specific user, fetch a package by user ID, and delete a package.\n- **Methods** (with the nested **Methods with description** folder) — Brewing methods: create, list, and fetch brewing methods, plus manage detailed method descriptions.\n- **Brew logs** — Personal brewing records: add a new brew log, list all brew logs, list brew logs for a specific user, and delete a brew log.\n\n## Usage notes\n\n- Start by calling the **auth** endpoints to register/log in and obtain a token.\n- Protected requests expect the token to be supplied (commonly via environment variables such as `token` / `UserToken`).\n- Ensure the local API server is running on port 3000 before sending requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "37080747"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "create user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"firstUser\",\r\n    \"nickname\": \"Test\",\r\n    \"email\": \"1test@gmail.com\",\r\n    \"password_hash\": \"123456\",\r\n    \"role\": \"admin\",\r\n    \"asda\": \"sad\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/users/create",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get all users",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"firstUser\",\r\n    \"nickname\": \"Test\",\r\n    \"email\": \"test@gmail.com\",\r\n    \"hash_password\": \"123456\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/users/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get user by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/users/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete user",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/users/delete/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "delete",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Soft delete",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{UserToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users/delete/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "delete",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Admin Lord\",\r\n    \"nick_name\": \"lord\",\r\n    \"email\": \"admin@gamil.com\",\r\n    \"password_hash\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/register/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "auth",
+                "register",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "",
+                  "// Extract token (used in positive case)",
+                  "const token = res.token",
+                  "    || res.accessToken",
+                  "    || res.access_token",
+                  "    || (res.data && (res.data.token || res.data.accessToken || res.data.access_token))",
+                  "    || (res.result && (res.result.token || res.result.accessToken || res.result.access_token));",
+                  "",
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "    // ---------- POSITIVE CASE (success) ----------",
+                  "    pm.test(\"[Positive] Status code is 200 or 201\", function () {",
+                  "        pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "    });",
+                  "",
+                  "    pm.test(\"[Positive] Token is present in response\", function () {",
+                  "        pm.expect(token, \"Token should be present in response\").to.be.a(\"string\").and.not.empty;",
+                  "    });",
+                  "",
+                  "    if (token) {",
+                  "        pm.environment.set(\"token\", token);",
+                  "        console.log(\"Bearer token saved to environment:\", token);",
+                  "    }",
+                  "} else {",
+                  "    // ---------- NEGATIVE CASE (client error) ----------",
+                  "    pm.test(\"[Negative] Status code is 400 or 401\", function () {",
+                  "        pm.expect(pm.response.code).to.be.oneOf([400, 401]);",
+                  "    });",
+                  "",
+                  "    pm.test(\"[Negative] Error message is present in response\", function () {",
+                  "        pm.expect(res).to.have.property(\"error\");",
+                  "    });",
+                  "",
+                  "    pm.test(\"[Negative] Token is NOT present in response\", function () {",
+                  "        pm.expect(token).to.be.not.ok;",
+                  "    });",
+                  "}",
+                  "",
+                  "pm.test(\"Response is valid JSON object\", function () {",
+                  "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response time is below 2000ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"admin@gamil.com\",\r\n    \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "auth",
+                "login",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();\r",
+                  "\r",
+                  "// Extract token (used in positive case)\r",
+                  "const userToken = res.token\r",
+                  "    || res.accessToken\r",
+                  "    || res.access_token\r",
+                  "    || (res.data && (res.data.token || res.data.accessToken || res.data.access_token))\r",
+                  "    || (res.result && (res.result.token || res.result.accessToken || res.result.access_token));\r",
+                  "\r",
+                  "if (pm.response.code === 200 || pm.response.code === 201) {\r",
+                  "    // ---------- POSITIVE CASE (success) ----------\r",
+                  "    pm.test(\"[Positive] Status code is 200 or 201\", function () {\r",
+                  "        pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "    });\r",
+                  "\r",
+                  "    pm.test(\"[Positive] Token is present in response\", function () {\r",
+                  "        pm.expect(token, \"Token should be present in response\").to.be.a(\"string\").and.not.empty;\r",
+                  "    });\r",
+                  "\r",
+                  "    if (userToken) {\r",
+                  "        pm.environment.set(\"UserToken\", userToken);\r",
+                  "        console.log(\"Bearer user token saved to environment:\", userToken);\r",
+                  "    }\r",
+                  "} else {\r",
+                  "    // ---------- NEGATIVE CASE (client error) ----------\r",
+                  "    pm.test(\"[Negative] Status code is 400 or 401\", function () {\r",
+                  "        pm.expect(pm.response.code).to.be.oneOf([400, 401]);\r",
+                  "    });\r",
+                  "\r",
+                  "    pm.test(\"[Negative] Error message is present in response\", function () {\r",
+                  "        pm.expect(res).to.have.property(\"error\");\r",
+                  "    });\r",
+                  "\r",
+                  "    pm.test(\"[Negative] Token is NOT present in response\", function () {\r",
+                  "        pm.expect(token).to.be.not.ok;\r",
+                  "    });\r",
+                  "}\r",
+                  "\r",
+                  "pm.test(\"Response is valid JSON object\", function () {\r",
+                  "    pm.expect(pm.response.json()).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"lordmikola@lord.com\",\r\n    \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "auth",
+                "login",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Coffee",
+      "item": [
+        {
+          "name": "Add new Package of coffee",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "// {\r\n//     \"created_by_user_id\": 4,\r\n//     \"beans_name\": \"Ethiopia Yirgacheffe Chelba\",\r\n//     \"origin\": \"Ethiopia\",\r\n//     \"altitude\": \"1900-2200m\",\r\n//     \"roast\": \"Light\",\r\n//     \"characteristics\": [\r\n//         \"jasmine\",\r\n//         \"bergamot\",\r\n//         \"black tea\",\r\n//         \"lemon\"\r\n//     ]\r\n// }\r\n// {\r\n//     \"created_by_user_id\": 4,\r\n//     \"beans_name\": \"Brazil Yellow Bourbon\",\r\n//     \"origin\": \"Brazil\",\r\n//     \"altitude\": \"1100-1300m\",\r\n//     \"roast\": \"Dark\",\r\n//     \"characteristics\": [\r\n//         \"dark chocolate\",\r\n//         \"roasted hazelnut\",\r\n//         \"caramel\"\r\n//     ],\r\n//     \"image\": null\r\n// }\r\n{\r\n    \"created_by_user_id\": 5,\r\n    \"beans_name\": \"Colombia Finca El Paraiso\",\r\n    \"origin\": \"Colombia\",\r\n    \"altitude\": \"1700m\",\r\n    \"roast\": \"Medium\",\r\n    \"characteristics\": [\r\n        \"peach\",\r\n        \"strawberry\",\r\n        \"milk chocolate\"\r\n    ],\r\n    \"image\": null\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/coffee/add",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "coffee",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all coffee packages by specific user",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{UserToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"created_by_user_id\": 4,\r\n    \"beans_name\": \"Ethiopia Yirgacheffe Chelba\",\r\n    \"origin\": \"Ethiopia\",\r\n    \"altitude\": \"1900-2200m\",\r\n    \"roast\": \"Light\",\r\n    \"characteristics\": [\r\n        \"jasmine\",\r\n        \"bergamot\",\r\n        \"black tea\",\r\n        \"lemon\"\r\n    ],\r\n    \"image\": null\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/coffee/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "coffee",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all coffee packages",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"created_by_user_id\": 4,\r\n    \"beans_name\": \"Ethiopia Yirgacheffe Chelba\",\r\n    \"origin\": \"Ethiopia\",\r\n    \"altitude\": \"1900-2200m\",\r\n    \"roast\": \"Light\",\r\n    \"characteristics\": [\r\n        \"jasmine\",\r\n        \"bergamot\",\r\n        \"black tea\",\r\n        \"lemon\"\r\n    ],\r\n    \"image\": null\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/coffee/all_beans",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "coffee",
+                "all_beans"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get coffee package by user id",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"created_by_user_id\": 4,\r\n    \"beans_name\": \"Ethiopia Yirgacheffe Chelba\",\r\n    \"origin\": \"Ethiopia\",\r\n    \"altitude\": \"1900-2200m\",\r\n    \"roast\": \"Light\",\r\n    \"characteristics\": [\r\n        \"jasmine\",\r\n        \"bergamot\",\r\n        \"black tea\",\r\n        \"lemon\"\r\n    ],\r\n    \"image\": null\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/coffee/6",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "coffee",
+                "6"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete coffee package",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{UserToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/coffee/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "coffee",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Methods",
+      "item": [
+        {
+          "name": "Methods with description",
+          "item": [
+            {
+              "name": "add method description",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"method_id\": 2,\r\n  \"temperature\": 93.5,\r\n  \"grind_size\": \"Medium\",\r\n  \"dose\": 15.0,\r\n  \"water_grams\": 225.0,\r\n  \"params_description\": [\r\n    \"Medium grind size, similar to sea salt, for optimal flow rate.\",\r\n    \"93.5°C is ideal for light roasts to avoid bitterness.\",\r\n    \"1:15 ratio balances strength and extraction.\"\r\n  ],\r\n  \"ritual_steps\": [\r\n    {\r\n      \"title\": \"0:00\",\r\n      \"subtitle\": \"The Bloom (40g)\",\r\n      \"step_description\": \"Gently pour 40g of water to saturate all grounds. Stir lightly to ensure no dry pockets. Wait 45 seconds.\"\r\n    },\r\n    {\r\n      \"title\": \"0:45\",\r\n      \"subtitle\": \"First Pour (110g)\",\r\n      \"step_description\": \"In a slow, spiral motion starting from the center and moving outward, add water up to 110g.\"\r\n    },\r\n    {\r\n      \"title\": \"1:30\",\r\n      \"subtitle\": \"Final Pour (225g)\",\r\n      \"step_description\": \"Pour the remaining water in a steady spiral up to 225g. Give the dripper a gentle swirl to flatten the bed.\"\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/methods/add-description",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "methods",
+                    "add-description"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "get all described methdos",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"method_id\": 2,\r\n  \"temperature\": 93.5,\r\n  \"grind_size\": \"Medium\",\r\n  \"dose\": 15.0,\r\n  \"water_grams\": 225.0,\r\n  \"params_description\": [\r\n    \"Medium grind size, similar to sea salt, for optimal flow rate.\",\r\n    \"93.5°C is ideal for light roasts to avoid bitterness.\",\r\n    \"1:15 ratio balances strength and extraction.\"\r\n  ],\r\n  \"ritual_steps\": [\r\n    {\r\n      \"title\": \"0:00\",\r\n      \"subtitle\": \"The Bloom (40g)\",\r\n      \"step_description\": \"Gently pour 40g of water to saturate all grounds. Stir lightly to ensure no dry pockets. Wait 45 seconds.\"\r\n    },\r\n    {\r\n      \"title\": \"0:45\",\r\n      \"subtitle\": \"First Pour (110g)\",\r\n      \"step_description\": \"In a slow, spiral motion starting from the center and moving outward, add water up to 110g.\"\r\n    },\r\n    {\r\n      \"title\": \"1:30\",\r\n      \"subtitle\": \"Final Pour (225g)\",\r\n      \"step_description\": \"Pour the remaining water in a steady spiral up to 225g. Give the dripper a gentle swirl to flatten the bed.\"\r\n    }\r\n  ]\r\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/methods/descriptions",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "methods",
+                    "descriptions"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "get dercribed method by id",
+              "request": {
+                "method": "GET",
+                "header": []
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Add new Method",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{UserToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"created_by_user_id\": 7,\r\n  \"method_name\": \"Some brew method\",\r\n  \"brewing_type\": \"test\",\r\n  \"method_description\": \"testeteste\",\r\n  \"method_characteristics\": [\"test\", \"test\"]\r\n}\r\n// {\r\n//   \"created_by_user_id\": 7,\r\n//   \"method_name\": \"AreoPress\",\r\n//   \"brewing_type\": \"filter\",\r\n//   \"method_description\": \"A full-bodied AeroPress recipe using the inverted method to prevent water from dripping through early.\",\r\n//   \"method_characteristics\": [\"Medium\", \"Sour-balanced\"],\r\n//   \"is_default\": true  \r\n// }\r\n// {\r\n//   \"created_by_user_id\": 7,\r\n//   \"method_name\": \"Summer Cold Brew\",\r\n//   \"brewing_type\": \"cold brew\",\r\n//   \"method_description\": \"Flash-chilled pour over that locks in aromatics and acidity. Best for fruity African coffees.\",\r\n//   \"method_characteristics\": [\"Clarity\", \"Medium-fine\", \"Sour\"],\r\n//   \"is_default\": true  \r\n// }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/methods/add",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "methods",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all methods by specific user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/methods/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "methods",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all methods",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"created_by_user_id\": 4,\r\n    \"beans_name\": \"Ethiopia Yirgacheffe Chelba\",\r\n    \"origin\": \"Ethiopia\",\r\n    \"altitude\": \"1900-2200m\",\r\n    \"roast\": \"Light\",\r\n    \"characteristics\": [\r\n        \"jasmine\",\r\n        \"bergamot\",\r\n        \"black tea\",\r\n        \"lemon\"\r\n    ],\r\n    \"image\": null\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/methods/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "methods",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get method by user id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/methods/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "methods",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete coffee package Copy",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/methods/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "methods",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Brew logs",
+      "item": [
+        {
+          "name": "Add new Brew log",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{UserToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\":\"123\",\r\n    \"temperature\":12.0,\r\n    \"grind_size\":\"123\",\r\n    \"dose\":123.0,\r\n    \"water_grams\":123.0,\r\n    \"taste_rating\":\"10.0\",\r\n    \"method_name\":\"123\",\r\n    \"testing_notes\":null\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/brew-logs/add",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "brew-logs",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all brew logs by specific user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{UserToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/methods/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "methods",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all brew logs",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"created_by_user_id\": 4,\r\n    \"beans_name\": \"Ethiopia Yirgacheffe Chelba\",\r\n    \"origin\": \"Ethiopia\",\r\n    \"altitude\": \"1900-2200m\",\r\n    \"roast\": \"Light\",\r\n    \"characteristics\": [\r\n        \"jasmine\",\r\n        \"bergamot\",\r\n        \"black tea\",\r\n        \"lemon\"\r\n    ],\r\n    \"image\": null\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/coffee/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "coffee",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete brew log package",
+          "request": {
+            "method": "DELETE",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

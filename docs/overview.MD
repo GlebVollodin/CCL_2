@@ -21,7 +21,6 @@ Core features include:
 ---
 
 ## 3. Tech Stack
-The project is built using a modern full-stack JavaScript environment.
 
 ### Frontend
 * [cite_start]**Core:** React [cite: 9]
@@ -95,17 +94,25 @@ Catalog of brewing devices and standard recipes.
 * `id` (INT) - Primary Key, Auto Increment, Not Null
 * `name` (VARCHAR 50) - e.g., "Hario V60", Not Null
 * `type` (VARCHAR) - e.g., "filter", "espresso", Not Null
+* `description` (TEXT) -наприклад, "V60 — це класичний японський метод пуроверу, який дає дуже чисту та яскраву чашку..."
+* `is_default` (BOOLEAN) - True for system defaults, False for user-created, Default False
+* `created_by_user_id` (INT) - Foreign Key -> `Users.id` (Null for defaults)
+
+### `Methods description`
+* `id` Primary Key, Auto Increment, Not Null,
+* `created_by_user_id` (INT) - Foreign Key -> `Users.id` (Null for defaults),
+* `method_id` (INT) -  foreign key -> `methods_id` on delete set null,
 * `temperature` (DECIMAL) - Standard temp, Null
 * `grind_size` (ENUM) - Standard grind, Null
 * `dose` (DECIMAL) - Standard dose, Null
 * `water_grams` (DECIMAL) - Standard water amount, Null
-* `description` (TEXT) -наприклад, "V60 — це класичний японський метод пуроверу, який дає дуже чисту та яскраву чашку..."
-* `ritual_steps` (JSON) - ["Змочіть фільтр", "Зробіть блум 30 секунд", "Влийте залишок води"]
+* `brew_ratio` (VARCHAR) DEFAULT NULL,
+* `params_description` (JSON),
 * `step_descr` (JSON) - ["Gently pour 40g of water to saturate all grounds. Stir lightly to ensure no dry pockets. This releases
   trapped CO2, allowing for a more even extraction. Wait 45 seconds."]
-* `is_default` (BOOLEAN) - True for system defaults, False for user-created, Default False
-* `img` (VARCHAR) - Null
-* `created_by_user_id` (INT) - Foreign Key -> `Users.id` (Null for defaults)
+* `image` (varchar),
+);
+
 
 ---
 
@@ -116,6 +123,7 @@ The relational database utilizes one-to-many (1:N) relationships to maintain dat
 * **User -> Methods (1:N):** One user can create multiple custom brewing methods.
 * **Coffee -> Brew_Logs (1:N):** One coffee bean profile can be used across multiple brew logs.
 * **Method -> Brew_Logs (1:N):** One brewing method can be used across multiple brew logs.
+* **Method description -> Method (1:N):** One description method can be used one method.
 
 ---
 
@@ -165,12 +173,12 @@ The application fully implements Create, Read, Update, and Delete operations:
 
 ### Accessibility & Submission Criteria
 
-| Requirement | How it's covered |
-| :--- | :--- |
-| **WCAG Level A compliance** | [cite_start]The UI is designed with high contrast, semantic HTML, and clear interaction flows to meet mandatory Level A guidelines[cite: 11, 19, 36]. |
-| **Accessibility Statement** | [cite_start]A dedicated Accessibility Statement describing how the project addresses POUR principles is included in the GitLab documentation[cite: 40, 41]. |
+| Requirement | How it's covered                                                                                                                                             |
+| :--- |:-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **WCAG Level A compliance** | [cite_start]The UI is designed with high contrast, semantic HTML, and clear interaction flows to meet mandatory Level A guidelines[cite: 11, 19, 36].        |
+| **Accessibility Statement** | [cite_start]A dedicated Accessibility Statement describing how the project addresses POUR principles is included in the GitLab documentation[cite: 40, 41].  |
 | **WCAG-EM Report Tool** | [cite_start]The project was inspected using the official W3C tool, and the resulting PDF report is uploaded to the repository and eCampus[cite: 39, 42, 43]. |
-| **Version Control (GitLab)** | [cite_start]Source code is hosted on the university GitLab instance with branching and meaningful commit messages (e.g., `feat:`, `fix:`)[cite: 32, 35]. |
-| **Hosted on Campus Cloud** | [cite_start]The working application, including the connected database, is fully deployed and accessible on fhstp.cc[cite: 17, 33, 98]. |
-| **Project Documentation** | [cite_start]This `README.md` covers the concept, architecture, ERD, and tech stack comprehensively[cite: 97]. |
-| **Dev Diary** | [cite_start]A `DevDiary.md` file is maintained in the repository root, documenting daily progress, learnings, and blockers[cite: 96, 103, 104]. |
+| **Version Control (GitLab)** | [cite_start]Source code is hosted on the university GitLab instance with branching and meaningful commit messages (e.g., `feat:`, `fix:`)[cite: 32, 35].     |
+| **Hosted on Campus Cloud** | [cite_start]The working application, including the connected database, is fully deployed and accessible on fhstp.cc[cite: 17, 33, 98].                       |
+| **Project Documentation** | [cite_start]This `README.md` covers the concept, architecture, and tech stack comprehensively[cite: 97].                                                     |
+| **Dev Diary** | [cite_start]A `DevDiary.md` file is maintained in the repository root, documenting daily progress, learnings, and blockers[cite: 96, 103, 104].              |

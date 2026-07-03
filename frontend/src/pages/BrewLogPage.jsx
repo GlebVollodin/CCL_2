@@ -14,25 +14,8 @@ import {
 import { Button } from "@/components/ui/button";
 import NewsCard from "@/components/cards/NewsCard.jsx";
 
-import { useToast } from "@/context/Toast.jsx"; // Виправив імпорт на деструктуризацію, якщо це контекст
+import { useToast } from "@/context/Toast.jsx";
 import { BrewLogById } from "@/service/api.js";
-
-const MOCK_LOGS_DB = {
-    "1": {
-        id: 1,
-        title: "Morning Ethiopia Natural",
-        methodTitle: "Hario V60",
-        temperature: 93.5,
-        grind_size: "Medium-Fine (22 clicks)",
-        dose: 18.0,
-        water_grams: 270.0,
-        brewRatio: "1:15",
-        rating: 4,
-        testing_notes: "Very bright floral aroma. Intense notes of bergamot, blueberry, and jasmine. Clean sweet finish with medium lemon-like acidity.",
-        createdAt: "2026-06-25T08:30:00"
-    },
-    // ... інші мокові дані
-};
 
 export default function BrewLogPage() {
     const { id } = useParams();
@@ -78,7 +61,11 @@ export default function BrewLogPage() {
 
                 <div className="flex items-center justify-between w-full">
                     <Button asChild variant="ghost" className="p-0 hover:bg-transparent text-muted-foreground hover:text-primary transition-colors">
-                        <Link to="/" className="flex items-center gap-2 text-sm font-medium">
+                        <Link
+                            aria-current="page"
+                            aria-label="Go back to Dashboard"
+                            to="/"
+                            className="flex items-center gap-2 text-sm font-medium">
                             <ArrowLeft className="h-4 w-4" /> Back to Dashboard
                         </Link>
                     </Button>

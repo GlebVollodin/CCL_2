@@ -84,6 +84,7 @@ export default function UserSettings() {
                 localStorage.removeItem("token");
                 navigate("/login");
             }
+
             addToast("Account deleted", "success");
         } catch (err) {
             addToast(err.message, "error");
@@ -97,9 +98,9 @@ export default function UserSettings() {
             <title>Profile page</title>
             <div className="w-full max-w-7xl mx-auto p-4 md:p-8 space-y-10">
                 <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-start">
-                    <div className="w-full lg:w-2/3 max-w-4xl mx-auto lg:mx-0 space-y-10" tabIndex="-1" role="dialog" aria-modal="true">
+                    <div className="w-full lg:w-2/3 max-w-4xl mx-auto lg:mx-0 space-y-10">
                         <div className="flex flex-col items-start space-y-2">
-                            <h1 className="text-3xl md:text-4xl font-bold text-primary leading-tight">
+                            <h1  aria-label="profile-editing" className="text-3xl md:text-4xl font-bold text-primary leading-tight">
                                 Settings
                             </h1>
                             <span className="text-muted-foreground italic">
@@ -111,7 +112,7 @@ export default function UserSettings() {
                                 Edit Profile
                             </h2>
 
-                            <form onSubmit={handleSave} className="space-y-8">
+                            <form id="profile-editing" onSubmit={handleSave} className="space-y-8">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                     <div className="space-y-1.5 w-full">
                                         <Label htmlFor="name" className="text-[16px]">Full Name</Label>
@@ -180,7 +181,7 @@ export default function UserSettings() {
                                 Account Details
                             </h2>
 
-                            <div className="flex flex-column md:flex-row justify-between items-start md:items-center gap-6 mb-8">
+                            <div className="flex flex-wrap flex-column md:flex-row justify-between items-start md:items-center gap-6 mb-8">
                                 <div className="space-y-4">
                                     <div className="flex flex-col items-start gap-1">
                                         <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">User Role</span>
@@ -199,8 +200,8 @@ export default function UserSettings() {
                                     </div>
                                 </div>
 
-                                <div className="w-full md:w-auto bg-destructive/10 p-4 border border-destructive/20 rounded-none flex flex-col items-start md:items-end gap-3 text-center">
-                                    <span className="text-sm text-destructive font-medium">Danger Zone</span>
+                                <div className="w-full md:w-auto bg-destructive/10 p-4 border border-destructive/20 rounded-none flex flex-col items-start md:items-end gap-3">
+                                    <span className="text-sm text-destructive font-medium ">Danger Zone</span>
                                     <Button
                                         type="button"
                                         variant="default"
