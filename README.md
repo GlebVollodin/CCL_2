@@ -137,7 +137,7 @@ During the development of this project, AI tools (Large Language Models) were us
 
 ## Links
 
-1) [Overview of project](./docs/overview.md)
+1) [Overview of project](./docs/overview.MD)
 2) [Early DB architecture](./docs/EarlyTablesConcept.png)
 3) [Figma design](./docs/Ether%20Coffee(2).fig)
 4) [API tesing collection](./docs/Creative%20Code%20Labing.postman_collection.json)
