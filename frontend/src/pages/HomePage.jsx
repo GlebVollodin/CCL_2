@@ -43,6 +43,7 @@ export default function HomePage() {
             setIsLoading(true);
             try {
                 const data = await userBrewLogs();
+
                 setBrewLogs(data);
             } catch (err) {
                 addToast(err.message, "error");;
@@ -57,7 +58,6 @@ export default function HomePage() {
             try {
                 const data = await allMethodsBrewing();
                 setBrewMethods(data);
-                console.log(data[2].mehod_characteristics)
             } catch (err) {
                 addToast(err.message, "error");;
             } finally {

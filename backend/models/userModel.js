@@ -4,6 +4,28 @@ import {
     NotFound
 } from "../utils/fail.js";
 
+/*
+Methods:
+    findUserByEmail,
+    addUser,
+    getAllUsers,
+    getUserById,
+    updateUser,
+    updateAvatar,
+    softDeleteUser,
+    deleteUser
+
+Brief description:
+    Manages all database operations for user accounts.
+
+Main purpose of model:
+    Serves as the core data layer for the 'users' table.
+    It handles the complete user lifecycle, including querying emails
+    for authentication, secure credential storage retrieval,
+    role management (admin/user), avatar path updates,
+    and maintaining data integrity through boolean soft-deletes and permanent hard-deletes.
+*/
+
 const findUserByEmail = ({ email }) => new Promise((resolve, reject) => {
     const checkQuery = 'SELECT * FROM users WHERE email = ?';
 

@@ -1,6 +1,22 @@
 import {config as db} from '../config/database.js';
 import {AppError, NotFound} from "../utils/fail.js";
 
+/*
+Methods:
+    * addBrewingMethod,
+    * getAllMethods,
+    * getMethodById,
+    * deleteMethod
+
+Brief description:
+    Handles database transactions for basic brewing methods.
+
+Main purpose of model:
+    Serves as the data access layer for the 'methods' table.
+    It manages the creation, retrieval (filtering by user-specific or system default methods),
+    and deletion of fundamental brewing techniques (e.g., filter, pressure, cold brew).
+*/
+
 const addBrewingMethod = ({
                               created_by_user_id,
                               method_name,

@@ -9,6 +9,19 @@ import {
     ValidationError
 } from "../utils/fail.js";
 
+/*
+Methods:
+    * createBrewLogController,
+    * getAllBrewLogsController,
+    * getBrewLogByIdController,
+    * deleteBrewLogController
+Brief description:
+    Manages API requests for users' personal brew logs, handling validation for brewing parameters (like temperature, water grams, taste rating) and interacting with the brew log model.
+
+TODO: Implement full validation for all possible input arguments and edge cases to return specific client errors (e.g., 400 Bad Request) instead of generic 500 Internal Server Errors.
+*/
+
+
 const createBrewLogController = async (req, res, next) => {
     const userId = req.user.id;
 

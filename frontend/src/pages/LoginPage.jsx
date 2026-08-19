@@ -67,7 +67,7 @@ export default function LoginPage() {
             navigate("/");
 
         } catch (err) {
-            addToast(err.message || "Invalid credentials", "error");
+            addToast("Invalid credentials", "error");
         } finally {
             setIsLoading(false);
             setSumbited(false);

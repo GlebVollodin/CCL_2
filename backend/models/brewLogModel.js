@@ -1,6 +1,23 @@
 import {config as db} from '../config/database.js';
 import {NotFound} from "../utils/fail.js";
 
+/*
+Methods:
+    * addNewBrewLog,
+    * getAllBrewinglogs,
+    * getBrewLogById,
+    * deleteBrewLog
+
+Brief description:
+    Manages database interactions for user brew logs.
+
+Main purpose of model:
+    Acts as the interface for the 'brew_log' table.
+    It securely stores and retrieves users' individual
+    coffee brewing experiences, persisting granular parameters like dose,
+    grind size, temperature, water grams, testing notes, and taste ratings.
+*/
+
 const addNewBrewLog = ({
                            created_by_user_id,
                            title,

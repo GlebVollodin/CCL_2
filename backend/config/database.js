@@ -10,17 +10,21 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 console.log(process.env.DB_HOST);
 
-const config = mysql.createConnection({
+const config = mysql.createPool({
+    // db params of access
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
     user: process.env.DB_USERNAME,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_USERNAME,
+
+    // Keep-alive connection and idle handeling
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 0,
+
+    //Timeoutes
+    connectTimeout: 10000,
+    idleTimeout: 60000,
 });
 
-config.connect(function (err) {
-    if (err) throw err;
-    console.log(`Connected to DB: ${process.env.DB_HOST}, port ${process.env.DB_PORT}`);
-});
-
-export {config};
+export { config };

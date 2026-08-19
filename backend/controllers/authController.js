@@ -10,6 +10,17 @@ import {
     ValidationError
 } from "../utils/fail.js";
 
+/*
+Methods:
+    * registerUser,
+    * loginUser
+Brief description:
+    Handles user authentication, including user registration with password hashing and user login with JWT token generation.
+
+TODO: Implement full validation for all possible input arguments and edge cases to return specific client errors (e.g., 400 Bad Request) instead of generic 500 Internal Server Errors.
+*/
+
+
 const registerUser = async (req, res, next) => {
     const {name, nick_name, email, password_hash} = req.body
 
@@ -86,7 +97,7 @@ const loginUser = async (req, res, next) => {
 
                 const options = {
                     algorithm: 'HS256',
-                    expiresIn: '1d',
+                    expiresIn: '10s',
                 }
 
                 const token = jwt.sign(payload, process.env.JWT_SECRET, options)

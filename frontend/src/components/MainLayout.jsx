@@ -23,6 +23,10 @@ export default function MainLayout() {
         }, 100);
 
         return () => clearTimeout(timeoutId);
+
+        const checkToken = localStorage.getItem("token");
+
+
     }, [location.pathname])
 
     useGlobalShortcuts();

@@ -1,6 +1,23 @@
 import {config as db} from '../config/database.js';
 import {AppError, NotFound} from "../utils/fail.js";
 
+/*
+Methods:
+    * addNewBeansPackage,
+    * getAllBeansPacckages,
+    * getAllBeansPacckagesByUserId,
+    * getBeansPackageById,
+    * deleteBeansPackage
+
+Brief description:
+    Executes database queries related to coffee bean packages.
+
+Main purpose of model:
+    Interfaces with the 'coffee' table to handle the persistence of coffee bean inventory.
+    It allows the application to track and retrieve bean origins,
+    roasts, altitudes, specific flavor characteristics (stored as JSON), and images.
+*/
+
 const addNewBeansPackage = ({
                                 created_by_user_id,
                                 beans_name,

@@ -8,6 +8,11 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/context/Toast.jsx";
 import {softDeleteUser, updateUserProfile} from "@/service/api.js";
 
+
+/*
+TODO: Add useEfect hook where I will be call the getItem('token') from localStorage. Then call ParceTocken function which will be return a payload data.
+ */
+
 const MOCK_USER_DATA = {
     name: "John Doe",
     nickname: "Barista_John",

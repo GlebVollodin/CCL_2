@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || "/api";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
 // export const getAssetUrl = (url) => {
 //     if (!url) return "";
@@ -6,16 +6,20 @@ const API_URL = import.meta.env.VITE_API_URL || "/api";
 //     return `${API_URL.replace('/api', '')}${url}`;
 // };
 
-// const getStatusFallbackMessage = (status) => {
-//     if (status === 400) return "Some information looks invalid. Please check the form and try again.";
-//     if (status === 401) return "Your session has expired or credentials are wrong. Please log in again.";
-//     if (status === 403) return "You do not have permission to perform this action.";
-//     if (status === 404) return "We could not find what you were looking for.";
-//     if (status === 409) return "This email or user already exists in the system.";
-//     if (status >= 500) return "The server had trouble handling that request. Please try again in a moment.";
-//
-//     return "API request failed. Please try again.";
-// };
+const getStatusFallbackMessage = (status) => {
+    if (status === 400) return "Some information looks invalid. Please check the form and try again.";
+    if (status === 401) return "Credentials are wrong. Please log in again.";
+    if (status === 403) {
+        localStorage.removeItem('token');
+        window.location.href = "/login";
+        return "Your session has expired!";
+    }
+    if (status === 404) return "We could not find what you were looking for.";
+    if (status === 409) return "This email or user already exists in the system.";
+    if (status >= 500) return "The server had trouble handling that request. Please try again in a moment.";
+
+    return "API request failed. Please try again.";
+};
 
 const apiFetch = async (...args) => {
     try {
@@ -38,13 +42,14 @@ const handleResponse = async (response) => {
 
         throw new Error(
             validationErrors ||
+            getStatusFallbackMessage(response.status) ||
             errorData.error ||
-            errorData.message ||
-            getStatusFallbackMessage(response.status),
+            errorData.message
         );
     }
 
     if (response.status === 204) return null;
+
     return await response.json().catch(() => null);
 };
 

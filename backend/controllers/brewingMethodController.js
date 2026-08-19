@@ -11,6 +11,22 @@ import {
 } from '../models/methodDescriptionModel.js';
 import { AppError, ValidationError } from "../utils/fail.js";
 
+/*
+Methods:
+    * createBrewingMethodController,
+    * getAllBrewingMethodsController,
+    * getBrewingMethodByIdController,
+    * deleteBrewingMethodController,
+    * createDescriptionMethodController,
+    * getAllDescriptionMethodsController,
+    * getDescriptionMethodByIdController
+Brief description:
+    Manages HTTP requests related to brewing methods and their detailed descriptions, validating input parameters and routing data to the respective models.
+
+TODO: Implement full validation for all possible input arguments and edge cases to return specific client errors (e.g., 400 Bad Request) instead of generic 500 Internal Server Errors.
+*/
+
+
 const createBrewingMethodController = async (req, res, next) => {
     const userId = req.user.id;
 

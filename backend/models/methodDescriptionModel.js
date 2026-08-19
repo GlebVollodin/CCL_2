@@ -1,6 +1,22 @@
 import {config as db} from '../config/database.js';
 import {AppError, NotFound} from "../utils/fail.js";
 
+/*
+Methods:
+    * addDescriptionMethod,
+    * getAllDescriptionMethods,
+    * getDescriptionMethodById
+
+Brief description:
+    Connects to the database to manage detailed brewing method recipes.
+
+Main purpose of model:
+    Interfaces with the 'methods_description' table, frequently utilizing SQL JOINs with the 'methods' table.
+    It is responsible for storing and retrieving precise, step-by-step recipe parameters,
+    dynamically calculated brew ratios, ritual steps (stored as JSON),
+    and specific hardware measurements for a given brewing method.
+*/
+
 const addDescriptionMethod = ({
                               created_by_user_id,
                               method_id,

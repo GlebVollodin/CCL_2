@@ -24,7 +24,7 @@ const app = express();
 const port = process.env.OWN_PORT;
 
 app.use(cors({origins: [
-        'http://localhost:8080',
+        'http://localhost:3000/api',
         'https://cc252001-11322.node.ustp.cloud',
         'https://cc252001-11322.node.fhstp.cc'
     ]}));
@@ -33,7 +33,7 @@ app.use(express.json());
 app.use(fileUpload());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-app.use(express.static(path.join(__dirname, 'dist')));
+// app.use(express.static(path.join(__dirname, 'dist')));
 
 app.use('/api', indexRouter);
 app.use('/api/auth', authRouter);
@@ -43,9 +43,9 @@ app.use('/api/methods', methodRouter);
 app.use('/api/brew-logs', brewLogRouter);
 
 // Catch-all route: all reqs, which arent  API-req, direct to React
-app.get('/*splat', (req, res) => {
-    res.sendFile(path.join(__dirname, 'dist', 'index.html'));
-});
+// app.get('/*splat', (req, res) => {
+//     res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+// });
 
 // Catch-all 404 handler for unknown routes
 app.use ((req, res, next) => {
@@ -69,6 +69,7 @@ app.use((err, req, res, next) => {
     res.status(statusCode).json({ error: message });
 });
 
+
 app.listen(port, () => {
-    console.log(`Listening on port http://localhost:${port}/api/`);
+    console.log(`Listening on port ${port}`);
 })

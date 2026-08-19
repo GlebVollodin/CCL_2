@@ -69,3 +69,6 @@ CREATE TABLE IF NOT EXISTS brew_log (
 );
 
 select * from users;
+
+select @@global.wait_timeout, @@global.interactive_timeout;
+SHOW GLOBAL VARIABLES LIKE '%_timeout';

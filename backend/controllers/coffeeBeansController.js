@@ -7,6 +7,19 @@ import {
 } from '../models/coffeeBeansModel.js';
 import { AppError } from "../utils/fail.js";
 
+/*
+Methods:
+    * createCoffeeBeansController,
+    * getAllCoffeeBeansController,
+    * getAllBeansByUserIdController,
+    * getCoffeeBeansByIdController,
+    * deleteCoffeeBeansController
+Brief description:
+    Handles incoming requests for managing coffee bean packages, routing validated data to the models for the creation, retrieval, and deletion of coffee bean records.
+
+TODO: Implement full validation for all possible input arguments and edge cases to return specific client errors (e.g., 400 Bad Request) instead of generic 500 Internal Server Errors.
+*/
+
 const createCoffeeBeansController = async (req, res, next) => {
     const userId = req.user.id;
 

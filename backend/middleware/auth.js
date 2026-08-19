@@ -3,7 +3,8 @@ import { getUserById } from "../models/userModel.js";
 import {
     AppError,
     InvalidCredentials,
-    InvalidPermision, NotFound
+    InvalidPermision,
+    NotFound
 } from "../utils/fail.js";
 
 const authVerificationJWT = async (req, res, next) => {
@@ -26,7 +27,6 @@ const authVerificationJWT = async (req, res, next) => {
 
         req.user = verifyToken;
 
-        // Moves the request forward to the next middleware or controller in the chain.
         next();
 
     } catch (error) {

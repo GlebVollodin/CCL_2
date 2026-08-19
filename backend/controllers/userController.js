@@ -13,6 +13,21 @@ import {
 } from "../utils/fail.js";
 import path from 'path';
 
+/*
+Methods:
+    * addUserController,
+    * getAllUsersController,
+    * getUserController,
+    * updateUserController,
+    * uploadAvatarController,
+    * softDeleteUserController,
+    * deleteUserController
+Brief description:
+    Manages user-related API operations including creation, profile updates, avatar uploads via express-fileupload, and account deletion (both soft and hard deletes).
+
+TODO: Implement full validation for all possible input arguments and edge cases to return specific client errors (e.g., 400 Bad Request) instead of generic 500 Internal Server Errors.
+*/
+
 
 const addUserController = async (req, res, next) => {
     const {name, nick_name, email, password_hash, role='user', avatar} = req.body;
